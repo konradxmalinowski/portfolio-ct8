@@ -33,7 +33,7 @@ const tpl = lang === 'pl' ? '# projekt|# projekty' : '# project|# projects';
           <p>{x.tagline[lang]}</p>
           <p class="muted">{x.context[lang]}</p>
           <ul class="tags">{x.stack.map((s) => <li>{s}</li>)}</ul>
-          <a href={`${p}/projects/${x.slug}/`}>{t.caseStudy}</a>
+          <p><a href={`${p}/projects/${x.slug}/`}>{t.caseStudy}</a>{x.links.filter((l) => l.label === 'GitHub').map((l) => <> · <a href={l.href}>GitHub</a></>)}</p>
         </div>
         <Frame project={x} lang={lang} />
       </article>
@@ -47,6 +47,7 @@ const tpl = lang === 'pl' ? '# projekt|# projekty' : '# project|# projects';
         <h3>{x.links[0] ? <a href={x.links[0].href}>{x.title}</a> : x.title}</h3>
         <p>{x.tagline[lang]}</p>
         <ul class="tags">{x.stack.map((s) => <li>{s}</li>)}</ul>
+        {x.links.length > 0 && <p class="mono">{x.links.map((l) => <a href={l.href} style="margin-right:.75rem">{l.label}</a>)}</p>}
       </li>
     ))}
   </ul>
