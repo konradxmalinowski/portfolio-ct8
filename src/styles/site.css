@@ -69,3 +69,4 @@ table.status { width: 100%; border-collapse: collapse; margin: 2rem 0; } table.s
 .pill.up { color: #12795a; } .pill.slow { color: #9a6700; } .pill.down { color: #c4372c; }
 footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; margin-top: 4rem; }
 footer .wrap { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: space-between; }
+.frame .shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }

@@ -7,8 +7,7 @@ const { project: p, lang } = Astro.props;
   {p.platform === 'web' && <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">{p.frameUrl ?? p.slug}</span></div>}
   {p.platform === 'desktop' && <div class="chrome"><span>{p.title}</span><span>_ □ x</span></div>}
   {p.platform === 'roblox' && <div class="hud"><span>{p.hud}</span><span>v0.10.0</span></div>}
-  <div class="screen">
-    <strong>{p.title}</strong>
-    <span class="mono">{p.stack.slice(0, 3).join(' · ')}</span>
-  </div>
+  {p.image
+    ? <img class="shot" src={p.image} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+    : <div class="screen"><strong>{p.title}</strong><span class="mono">{p.stack.slice(0, 3).join(' · ')}</span></div>}
 </div>
