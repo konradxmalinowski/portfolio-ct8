@@ -39,7 +39,7 @@ scripts/         post-build step and manual deploy
 npm ci
 npm run dev        # Astro dev server
 npm run build      # production build in dist/
-npm run preview    # build served by PHP's built-in server
+npm run preview    # builds, then serves dist/ with PHP
 ```
 
 Node 24 (see `.nvmrc`). PHP 8.x for `preview`.

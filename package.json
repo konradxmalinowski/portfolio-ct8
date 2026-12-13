@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/prepare-dist.mjs",
-    "preview": "php -S localhost:8080 -t dist dist/router-dev.php"
+    "preview": "npm run build && php -S localhost:8080 -t dist"
   },
   "dependencies": {
     "astro": "^7.5.1"
