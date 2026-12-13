@@ -224,30 +224,6 @@ export const projects: Project[] = [
     featured: false,
     sections: [],
   },
-  {
-    slug: 'hangman',
-    title: 'Hangman',
-    platform: 'desktop',
-    year: '2023',
-    tagline: h('Java hangman with a word database, random picks and difficulty levels.', 'Wisielec w Javie z bazą słów, losowaniem i poziomami trudności.'),
-    context: h('Started on MySQL, moved to PostgreSQL.', 'Najpierw MySQL, potem PostgreSQL.'),
-    stack: ['Java', 'MySQL', 'PostgreSQL'],
-    links: [],
-    featured: false,
-    sections: [],
-  },
-  {
-    slug: 'desktop-exercises',
-    title: 'Swing, WPF, Android',
-    platform: 'desktop',
-    year: '2022',
-    tagline: h('Native apps from school: Java Swing windows, WPF/XAML forms, small Android apps.', 'Natywne aplikacje ze szkoły: okna w Java Swing, formularze WPF/XAML, małe aplikacje na Androida.'),
-    context: h('Where it started.', 'Od tego się zaczęło.'),
-    stack: ['Java Swing', 'C#', 'WPF', 'Android'],
-    links: [],
-    featured: false,
-    sections: [],
-  },
 ];
 
 export const platforms: { id: Platform; label: string }[] = [

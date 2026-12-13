@@ -20,7 +20,7 @@ export const log: LogEntry[] = [
     added: [h('Spring Security and JWT', 'Spring Security i JWT'), h('Docker Compose for local databases', 'Docker Compose do lokalnych baz')],
     changed: [h('MySQL to PostgreSQL', 'MySQL na PostgreSQL')], removed: [h('Swing as the default UI', 'Swing jako domyślny interfejs')] },
   { version: '1.0', date: '2023', title: h('Java and databases', 'Java i bazy danych'),
-    added: [h('Hangman with a word database', 'Wisielec z bazą słów'), h('REST APIs in Node.js and Express', 'REST API w Node.js i Express')], changed: [], removed: [] },
+    added: [h('REST APIs in Node.js and Express', 'REST API w Node.js i Express')], changed: [], removed: [] },
   { version: '0.1', date: '2022', title: h('First line of code', 'Pierwsza linijka kodu'),
     added: [h('Technikum, programmer profile, ZSE Zduńska Wola', 'Technikum, profil technik programista, ZSE Zduńska Wola'), h('HTML, CSS, JavaScript, Java', 'HTML, CSS, JavaScript, Java')], changed: [], removed: [] },
 ];
