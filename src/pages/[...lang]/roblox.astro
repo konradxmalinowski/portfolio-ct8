@@ -6,6 +6,12 @@ import { ui, prefix, langPaths } from '../../data/i18n';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props; const t = ui[lang]; const p = prefix(lang);
 const game = projects.find((x) => x.slug === 'serwis-komputerowy')!;
+const gallery = [
+  ['rozpakowanie', 'Unpacking parcels', 'Rozpakowywanie paczek'],
+  ['dostawy', 'Delivery belt', 'Taśma z dostawami'],
+  ['klub-esportowy', 'Esports club', 'Klub esportowy'],
+  ['plac', 'Outside the shop', 'Plac przed serwisem'],
+] as const;
 const devlog = [
   { v: '0.10.0', d: '2026-12-13', en: 'A Skip button for the tutorial, with a confirmation; skipped packs and the reward are granted at once.', pl: 'Przycisk Pomiń w samouczku z potwierdzeniem; pominięte paczki i nagroda trafiają od razu do gracza.' },
   { v: '0.9.0', d: '2026-12-13', en: 'Fixes from a QA audit against a checklist: leaderboards recover after a failed save, chat spam limit with a kick, codes checked only on the server, currency validation. Tested with a full 6-player server for 8 minutes. Plus hints after idle time, the amount shown on every purchase, gamepad support in menus and vibration.', pl: 'Poprawki z audytu QA według checklisty: rankingi wracają po nieudanym zapisie, limit spamu z kickiem, kody sprawdzane tylko na serwerze, walidacja walut. Test na pełnym serwerze 6 graczy przez 8 minut. Do tego podpowiedzi po bezczynności, kwota przy każdym wydatku, obsługa pada w oknach i wibracje.' },
@@ -22,6 +28,12 @@ const devlog = [
     <section class="hero"><h1>{t.robloxTitle}</h1><p>{t.robloxIntro}</p></section>
     <Frame project={game} lang={lang} />
     <p style="margin-top:1.5rem">{game.tagline[lang]} <a href={`${p}/projects/${game.slug}/`}>{t.caseStudy}</a></p>
+    <h2 style="margin-top:3rem">{lang === 'pl' ? 'Galeria' : 'Gallery'}</h2>
+    <ul class="rbx-gallery">
+      {gallery.map(([f, en, pl]) => (
+        <li><a href={`/media/roblox-${f}.jpg`}><img src={`/media/roblox-${f}.jpg`} alt={lang === 'pl' ? pl : en} loading="lazy" width="1280" height="720" /></a><span class="mono muted">{lang === 'pl' ? pl : en}</span></li>
+      ))}
+    </ul>
     <h2 style="margin-top:3rem">{t.devlog}</h2>
     <p class="muted">{lang === 'pl' ? 'Repo jest prywatne. Każda zmiana idzie przez pull request, a wydanie z tagu publikuje się na Roblox samo. Następny krok: ocena treści i publiczna premiera.' : 'The repo is private. Every change goes through a pull request, and a tagged release publishes to Roblox on its own. Next: content rating and public launch.'}</p>
     <ol class="log">

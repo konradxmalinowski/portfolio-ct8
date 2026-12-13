@@ -130,3 +130,8 @@ h1, h2, h3, p, li, a { overflow-wrap: anywhere; }
 .st-inc ul { list-style: none; padding: 0; margin: 0; }
 .st-inc li { padding: 0.6rem 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .st-inc li.open strong { color: #e5484d; }
+
+.rbx-gallery { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.rbx-gallery img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; }
+.rbx-gallery span { display: block; margin-top: 0.35rem; font-size: 0.85rem; }
+@media (max-width: 760px) { .rbx-gallery { grid-template-columns: 1fr; } }
