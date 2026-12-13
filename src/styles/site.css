@@ -108,3 +108,20 @@ h1, h2, h3, p, li, a { overflow-wrap: anywhere; }
 .skills dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .75rem 1.5rem; margin: 0 0 2.5rem; }
 .skills dl div { border-top: 1px solid var(--line); padding-top: .5rem; } .skills dd { margin: .2rem 0 0; }
 .certs { list-style: none; padding: 0; margin: 0; } .certs li { padding: .5rem 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
+/* status */
+.st-banner { display: flex; flex-direction: column; gap: .2rem; padding: 1rem 1.25rem; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); margin-bottom: 2rem; }
+.st-banner strong { font-size: 1.2rem; } .st-banner span { color: var(--muted); font-size: .9rem; }
+.st-banner.operational { border-color: #1f9d55; } .st-banner.operational strong { color: #1f9d55; }
+.st-banner.degraded { border-color: #e0a31a; } .st-banner.down { border-color: #e5484d; } .st-banner.down strong { color: #e5484d; }
+.st-site { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+.st-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; margin-bottom: .75rem; }
+.st-head h2 { font-size: 1.15rem; margin: 0; }
+.st-ups { display: flex; gap: 1rem; margin-left: auto; } .st-ups b { color: var(--ink); }
+.st-bar { display: grid; grid-template-columns: repeat(90, 1fr); gap: 2px; height: 32px; }
+.st-bar i { border-radius: 2px; background: var(--line); }
+.st-axis { display: flex; justify-content: space-between; font-size: .75rem; margin-top: .25rem; }
+.st-label { margin: 1rem 0 .25rem; font-size: .75rem; }
+.st-chart { display: block; width: 100%; height: 80px; border-bottom: 1px solid var(--line); }
+.st-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem 1rem; margin: 1rem 0 0; }
+.st-facts dd { margin: .1rem 0 0; font-family: var(--mono); } .st-facts dd.warn { color: #e5484d; }
+@media (max-width: 760px) { .st-ups { margin-left: 0; width: 100%; } .st-bar { gap: 1px; height: 26px; } .st-site { padding: 1rem; } }

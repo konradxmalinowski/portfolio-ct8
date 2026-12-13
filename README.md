@@ -7,7 +7,7 @@ Not a template with a hero, three cards and a contact form. Things that are diff
 - **Platform switcher.** Web, Desktop, Mobile, Roblox and AI. Each project sits in a frame of its own platform: a browser window, a desktop window, a phone, a Roblox HUD.
 - **Changelog instead of "About me".** My path written as release notes.
 - **"What broke" in every case study**, taken from real fix commits.
-- **Live status page.** PHP checks the sites I built and caches the result for an hour.
+- **Live status page.** PHP checks the sites I built every 5 minutes (woken by a scheduled GitHub Action) and keeps 24 h of samples and 90 days of daily uptime: uptime bars, response time chart, p50/p95 and SSL expiry.
 - **Roblox devlog**, version by version.
 - EN by default, PL as a switch. No JavaScript framework at runtime, no cookies, no trackers.
 

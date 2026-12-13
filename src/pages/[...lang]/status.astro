@@ -3,19 +3,33 @@ import Base from '../../layouts/Base.astro';
 import { projects } from '../../data/projects';
 import { ui, langPaths } from '../../data/i18n';
 export const getStaticPaths = langPaths;
-const { lang } = Astro.props; const t = ui[lang];
+const { lang } = Astro.props; const t = ui[lang]; const pl = lang === 'pl';
 const checked = [{ title: 'Portfolio', statusUrl: 'https://konrad.malinowski.ct8.pl/' }, ...projects.filter((x) => x.statusUrl)];
+const L = pl
+  ? { operational: 'Wszystko działa', degraded: 'Część stron działa wolno', down: 'Co najmniej jedna strona nie działa', updated: 'Ostatnie sprawdzenie', every: 'Serwer sprawdza strony co 5 minut, ta strona odświeża się co minutę.', fail: 'Dane o statusie są teraz niedostępne. To nie znaczy, że strony nie działają.', up: 'działa', slow: 'wolno', down2: 'nie działa', nodata: 'brak danych', p50: 'Mediana 24 h', p95: 'p95 24 h', ssl: 'Certyfikat SSL', days: 'dni', samples: 'Pomiary 24 h', chart: 'Czas odpowiedzi z ostatnich 24 godzin', ago: '90 dni temu', today: 'Dziś', rt: 'Czas odpowiedzi, 24 h' }
+  : { operational: 'All systems operational', degraded: 'Some sites are slow', down: 'At least one site is down', updated: 'Last check', every: 'The server checks every 5 minutes, this page refreshes every minute.', fail: 'Status data is unavailable right now. That does not mean the sites are down.', up: 'up', slow: 'slow', down2: 'down', nodata: 'no data', p50: 'Median 24 h', p95: 'p95 24 h', ssl: 'SSL certificate', days: 'days', samples: 'Checks 24 h', chart: 'Response time over the last 24 hours', ago: '90 days ago', today: 'Today', rt: 'Response time, 24 h' };
 ---
 <Base lang={lang} title={t.statusTitle} path="/status/" current="status">
-  <section class="hero"><h1>{t.statusTitle}</h1><p>{t.statusIntro}</p></section>
-  <table class="status" id="status" data-up={t.up} data-slow={t.slow} data-down={t.down} data-fail={t.statusFail} data-lang={lang}>
-    <thead><tr><th scope="col">{lang === "pl" ? "Projekt" : "Project"}</th><th scope="col">URL</th><th scope="col">Status</th><th scope="col">ms</th></tr></thead>
-    <tbody>
-      {checked.map((x) => (
-        <tr data-url={x.statusUrl}><td>{x.title}</td><td class="mono"><a href={x.statusUrl}>{x.statusUrl!.replace(/^https:\/\//, '').replace(/\/$/, '')}</a></td><td class="st mono">{t.loading}</td><td class="ms mono"></td></tr>
-      ))}
-    </tbody>
-  </table>
-  <p class="mono muted">{t.checked}: <span id="checked">-</span></p>
+  <section class="hero"><h1>{t.statusTitle}</h1><p>{pl ? 'Uptime i czas odpowiedzi stron, które zbudowałem i które działają online. Dane zbiera ten sam serwer, na którym stoi portfolio.' : 'Uptime and response time of the sites I built that are live. The data is collected by the same server that hosts this portfolio.'}</p></section>
+  <div id="st" data-lang={lang} data-operational={L.operational} data-degraded={L.degraded} data-down={L.down2} data-updated={L.updated} data-every={L.every} data-fail={L.fail}
+    data-up={L.up} data-slow={L.slow} data-nodata={L.nodata} data-p50={L.p50} data-p95={L.p95} data-ssl={L.ssl} data-days={L.days} data-samples={L.samples} data-chart={L.chart}>
+    <div id="st-banner" class="st-banner" role="status"><strong>{t.loading}</strong><span></span></div>
+    {checked.map((x) => (
+      <section class="st-site" data-url={x.statusUrl}>
+        <div class="st-head">
+          <h2>{x.title}</h2>
+          <a class="mono muted" href={x.statusUrl}>{x.statusUrl!.replace(/^https:\/\//, '').replace(/\/$/, '')}</a>
+          <span class="pill">-</span>
+          <span class="st-now mono"></span>
+          <span class="st-ups mono"></span>
+        </div>
+        <div class="st-bar" role="img" aria-label={pl ? 'Uptime z 90 dni' : '90-day uptime'}></div>
+        <div class="st-axis mono muted"><span>{L.ago}</span><span>{L.today}</span></div>
+        <p class="mono muted st-label">{L.rt}</p>
+        <svg class="st-chart"></svg>
+        <dl class="st-facts"></dl>
+      </section>
+    ))}
+  </div>
   <script is:inline src="/status.js" defer></script>
 </Base>

@@ -1,0 +1,14 @@
+name: Status ping
+# Wakes the status API so uptime is sampled even when nobody visits. The API itself
+# checks at most once every 5 minutes, so extra pings cost nothing.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: curl -fsS --max-time 60 https://konrad.malinowski.ct8.pl/api/status/ -o /dev/null
