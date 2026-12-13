@@ -125,3 +125,8 @@ h1, h2, h3, p, li, a { overflow-wrap: anywhere; }
 .st-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem 1rem; margin: 1rem 0 0; }
 .st-facts dd { margin: .1rem 0 0; font-family: var(--mono); } .st-facts dd.warn { color: #e5484d; }
 @media (max-width: 760px) { .st-ups { margin-left: 0; width: 100%; } .st-bar { gap: 1px; height: 26px; } .st-site { padding: 1rem; } }
+
+.st-inc { margin-top: 2.5rem; }
+.st-inc ul { list-style: none; padding: 0; margin: 0; }
+.st-inc li { padding: 0.6rem 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.st-inc li.open strong { color: #e5484d; }

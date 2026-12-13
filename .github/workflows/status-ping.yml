@@ -1,6 +1,7 @@
 name: Status ping
 # Wakes the status API so uptime is sampled even when nobody visits. The API itself
 # checks at most once every 5 minutes, so extra pings cost nothing.
+# The job fails when any site is down, so GitHub emails the repo owner about it.
 on:
   schedule:
     - cron: '*/10 * * * *'
@@ -11,4 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - run: curl -fsS --max-time 60 https://konrad.malinowski.ct8.pl/api/status/ -o /dev/null
+      - name: Check all sites
+        run: |
+          body=$(curl -fsS --max-time 60 https://konrad.malinowski.ct8.pl/api/status/)
+          echo "$body" | jq -r '.sites | to_entries[] | "\(.value.state)\t\(.value.code)\t\(.key)"'
+          down=$(echo "$body" | jq -r '[.sites | to_entries[] | select(.value.state == "down") | .key] | join(", ")')
+          if [ -n "$down" ]; then
+            echo "::error::Down: $down"
+            exit 1
+          fi

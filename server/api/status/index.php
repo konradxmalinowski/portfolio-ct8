@@ -32,6 +32,7 @@ foreach ($sites as $url) {
 do { $s = curl_multi_exec($mh, $running); if ($running) curl_multi_select($mh, 1.0); } while ($running && $s === CURLM_OK);
 
 $hist = json_decode((string) @file_get_contents($histFile), true) ?: [];
+$allInc = [];
 $out = ['checkedAt' => $now, 'interval' => $ttl, 'overall' => 'operational', 'sites' => []];
 $today = gmdate('Y-m-d', $now);
 
@@ -55,6 +56,13 @@ foreach ($handles as $url => $ch) {
     $h['days'][$today] = $d;
     ksort($h['days']);
     $h['days'] = array_slice($h['days'], -90, null, true);
+    $inc = $h['incidents'] ?? [];
+    $last = count($inc) - 1;
+    $open = $last >= 0 && $inc[$last][1] === null;
+    if (!$ok && !$open) $inc[] = [$now, null, $code];
+    elseif ($ok && $open) $inc[$last][1] = $now;
+    $h['incidents'] = array_values(array_filter(array_slice($inc, -20), fn($i) => ($i[1] ?? $now) > $now - 90 * 86400));
+    foreach ($h['incidents'] as $i) $allInc[] = ['url' => $url, 'start' => $i[0], 'end' => $i[1], 'code' => $i[2]];
     $hist[$url] = $h;
 
     $up24 = count($h['recent']) ? count(array_filter($h['recent'], fn($r) => $r[1] !== null)) / count($h['recent']) : null;
@@ -73,6 +81,8 @@ foreach ($handles as $url => $ch) {
         'p50' => $p(0.5), 'p95' => $p(0.95), 'days' => $days, 'recent' => $h['recent']];
 }
 curl_multi_close($mh);
+usort($allInc, fn($a, $b) => $b['start'] <=> $a['start']);
+$out['incidents'] = array_slice($allInc, 0, 15);
 
 $w = function ($file, $data) { $tmp = $file . '.tmp'; file_put_contents($tmp, $data); rename($tmp, $file); };
 $w($histFile, json_encode($hist, JSON_UNESCAPED_SLASHES));

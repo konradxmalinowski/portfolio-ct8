@@ -47,10 +47,29 @@
       var ch = card.querySelector('.st-chart'); ch.replaceWith(chart(s.recent));
     });
   }
+  function incidents(data) {
+    var box = document.getElementById('st-inc');
+    if (!box) { box = el('section'); box.id = 'st-inc'; box.className = 'st-inc'; root.appendChild(box); }
+    box.textContent = '';
+    box.appendChild(el('h2', null, pl ? 'Incydenty (90 dni)' : 'Incidents (90 days)'));
+    var list = data.incidents || [];
+    if (!list.length) { box.appendChild(el('p', 'muted', pl ? 'Brak przerw w działaniu.' : 'No outages recorded.')); return; }
+    var ul = el('ul');
+    list.forEach(function (i) {
+      var name = new URL(i.url).hostname.replace(/^www\./, '');
+      var mins = Math.max(1, Math.round(((i.end || Date.now() / 1000) - i.start) / 60));
+      var when = new Date(i.start * 1000).toLocaleString(loc, { dateStyle: 'medium', timeStyle: 'short' });
+      var li = el('li', i.end ? null : 'open');
+      li.appendChild(el('strong', null, name));
+      li.appendChild(el('span', 'mono muted', ' ' + when + ', ' + (i.end ? (pl ? 'trwało ' : 'lasted ') + mins + ' min' : (pl ? 'trwa od ' : 'ongoing for ') + mins + ' min') + ', HTTP ' + (i.code || (pl ? 'brak odpowiedzi' : 'no response'))));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
   function load() {
     fetch('/api/status/', { headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(render)
+      .then(function (d) { render(d); incidents(d); })
       .catch(function () { var b = document.getElementById('st-banner'); b.className = 'st-banner na'; b.querySelector('strong').textContent = L.fail; });
   }
   load(); setInterval(load, 60000);
