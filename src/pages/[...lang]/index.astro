@@ -9,6 +9,24 @@ const t = ui[lang]; const p = prefix(lang);
 const featured = projects.filter((x) => x.featured);
 const rest = projects.filter((x) => !x.featured);
 const tpl = lang === 'pl' ? '# projekt|# projekty' : '# project|# projects';
+const skills: [string, string][] = [
+  ['Backend', 'Java, Spring Boot, Spring AI, microservices, REST, RabbitMQ, PostgreSQL, MySQL'],
+  ['Frontend', 'Angular, React, Next.js, TypeScript, Tailwind CSS'],
+  ['Mobile', 'React Native, Expo'],
+  ['AI', 'LLM apps, agents, MCP, RAG, vector databases, LangChain, LangGraph, Claude Code'],
+  ['Security', 'OWASP Top 10, OWASP LLM Top 10, SAST, DAST, Wazuh'],
+  ['Ops', 'Linux, Docker, GitLab CI/CD, Ansible, Zabbix, Prometheus, Grafana, Elasticsearch'],
+  ['Testing', 'JUnit, Playwright, k6'],
+  ['Games', 'Luau, Roblox Studio'],
+];
+const certs: [string, string, string][] = [
+  ['INF.03', 'OKE Łódź', '2026-08'],
+  ['Vector Search and Embeddings', 'Google', '2026-06'],
+  ['Model Context Protocol: Advanced Topics', 'Anthropic', '2026-06'],
+  ['Introduction to Model Context Protocol', 'Anthropic', '2026-06'],
+  ['Claude Code 101', 'Anthropic', '2026-06'],
+  ['React - The Complete Guide', 'Udemy', '2026-06'],
+];
 ---
 <Base lang={lang} title="Konrad Malinowski" path="/" current="work">
   <section class="hero">
@@ -54,4 +72,15 @@ const tpl = lang === 'pl' ? '# projekt|# projekty' : '# project|# projects';
       </li>
     ))}
   </ul>
+  <section class="skills">
+    <h2>{lang === 'pl' ? 'Narzędzia' : 'Toolbox'}</h2>
+    <dl>
+      {skills.map(([k, v]) => <div><dt class="mono muted">{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+    <h2>{lang === 'pl' ? 'Certyfikaty' : 'Certificates'}</h2>
+    <ul class="certs">
+      {certs.map(([n, by, d]) => <li><span>{n}</span> <span class="mono muted">{by} · {d}</span></li>)}
+    </ul>
+  </section>
+
 </Base>
