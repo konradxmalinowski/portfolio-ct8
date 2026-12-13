@@ -25,6 +25,7 @@ const tpl = lang === 'pl' ? '# projekt|# projekty' : '# project|# projects';
     <span id="count" class="mono muted" aria-live="polite" data-tpl={tpl}></span>
   </div>
   <h2 class="skip">{t.projects}</h2>
+  <p class="swipe-hint" aria-hidden="true">{lang === "pl" ? "Przesuń w bok, żeby zobaczyć więcej" : "Swipe sideways for more"} &rarr;</p>
   <div class="list">
     {featured.map((x) => (
       <article class="item" data-item-platform={x.platform} data-item-ai={x.ai ? "1" : undefined}>
@@ -41,6 +42,7 @@ const tpl = lang === 'pl' ? '# projekt|# projekty' : '# project|# projects';
     ))}
   </div>
   <h2 style="margin-top:3rem">{t.others}</h2>
+  <p class="swipe-hint" aria-hidden="true">{lang === "pl" ? "Przesuń w bok" : "Swipe sideways"} &rarr;</p>
   <ul class="small-grid">
     {rest.map((x) => (
       <li data-item-platform={x.platform} data-item-ai={x.ai ? "1" : undefined}>
