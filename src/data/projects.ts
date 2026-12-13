@@ -140,28 +140,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'cwm',
-    title: 'CWM',
-    platform: 'desktop',
-    year: '2026',
-    tagline: h('A desktop app and CLI that keeps skills, agents, hooks and instructions for Claude Code, Codex and Gemini CLI in one place.', 'Aplikacja desktopowa i CLI, która trzyma skille, agentów, hooki i instrukcje dla Claude Code, Codexa i Gemini CLI w jednym miejscu.'),
-    context: h('Open source, MIT. macOS, Windows, Linux.', 'Open source, MIT. macOS, Windows, Linux.'),
-    stack: ['Electron', 'Angular', 'TypeScript', 'Node.js CLI'],
-    links: [{ label: 'GitHub', href: 'https://github.com/konradxmalinowski/cwm' }],
-    featured: true,
-    sections: [
-      { heading: h('Problem', 'Problem'), body: h(
-        'Every AI coding tool keeps its config in its own folder and format. CWM imports from ~/.claude, ~/.codex, ~/.gemini and ~/.agents into one library and exports back, always with a plan, a diff preview and a backup before writing.',
-        'Każde narzędzie AI do programowania trzyma konfigurację we własnym folderze i formacie. CWM importuje z ~/.claude, ~/.codex, ~/.gemini i ~/.agents do jednej biblioteki i eksportuje z powrotem, zawsze z planem, podglądem zmian i kopią zapasową przed zapisem.') },
-      { heading: h('Key decisions', 'Kluczowe decyzje'), body: h(
-        'Local only: no backend, accounts or telemetry. Anything that can execute code (hooks, MCP commands, plugins) needs approval, and the approval is pinned to a hash of the content, so a later change asks again.',
-        'Tylko lokalnie: bez backendu, kont i telemetrii. Wszystko, co może uruchomić kod (hooki, komendy MCP, pluginy), wymaga zgody, a zgoda jest przypięta do hasha treści, więc późniejsza zmiana wymaga jej ponownie.') },
-      { heading: h('What broke', 'Co się zepsuło'), body: h(
-        'A security review of my own code found that diagnostic reports could leak paths and secrets, and that zip export needed hardening. Redaction also cut too much: paths with spaces swallowed the text and links after them. All fixed before the release.',
-        'Przegląd bezpieczeństwa własnego kodu pokazał, że raporty diagnostyczne mogły ujawniać ścieżki i sekrety, a eksport do zip wymagał uszczelnienia. Do tego redakcja wycinała za dużo: ścieżki ze spacjami zjadały tekst i linki za nimi. Wszystko poprawione przed wydaniem.') },
-    ],
-  },
-  {
     slug: 'educomfee',
     title: 'Educomfee',
     platform: 'web',
