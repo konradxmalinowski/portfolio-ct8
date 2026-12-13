@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { log } from '../../data/log';
+import { ui, langPaths } from '../../data/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props; const t = ui[lang];
+---
+<Base lang={lang} title={t.logTitle} path="/log/" current="log">
+  <section class="hero"><h1>{t.logTitle}</h1><p>{t.logIntro}</p></section>
+  <ol class="log">
+    {log.map((e) => (
+      <li>
+        <p class="mono muted">v{e.version} · {e.date}</p>
+        <h2>{e.title[lang]}</h2>
+        <ul>
+          {e.added.map((a) => <li><span class="add">+ added</span> {a[lang]}</li>)}
+          {e.changed.map((a) => <li><span class="chg">~ changed</span> {a[lang]}</li>)}
+          {e.removed.map((a) => <li><span class="rem">- removed</span> {a[lang]}</li>)}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</Base>

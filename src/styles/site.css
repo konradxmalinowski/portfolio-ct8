@@ -1,0 +1,71 @@
+:root {
+  --bg: #f3f2ec; --surface: #fbfbf8; --ink: #17181a; --muted: #5d5f63; --line: #d7d5cc;
+  --accent: #1f4fd1; --accent-ink: #fff;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --r: 6px; --gap: 1rem; --max: 72rem;
+}
+body[data-platform="web"] { --accent: #1f4fd1; }
+body[data-platform="desktop"] { --accent: #3b3f46; --r: 2px; }
+body[data-platform="mobile"] { --accent: #12795a; --r: 14px; }
+body[data-platform="roblox"] { --bg: #16171b; --surface: #202227; --ink: #f1f1ee; --muted: #a9abb0; --line: #34363d; --accent: #e2483d; --r: 4px; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); transition: background .2s, color .2s; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: .5rem; z-index: 9; }
+header.top { border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; gap: 1.5rem; align-items: center; justify-content: space-between; min-height: 3.5rem; flex-wrap: wrap; }
+.name { font-weight: 700; text-decoration: none; letter-spacing: -.01em; }
+nav.main { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .95rem; }
+nav.main a { text-decoration: none; color: var(--muted); } nav.main a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
+.mono { font-family: var(--mono); font-size: .85rem; }
+.muted { color: var(--muted); }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; margin: 0 0 .5rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); } h2 { font-size: 1.5rem; } h3 { font-size: 1.15rem; }
+.hero { padding: 4rem 0 2rem; } .hero p { max-width: 42rem; font-size: 1.1rem; }
+.switcher { display: inline-flex; border: 1px solid var(--line); border-radius: calc(var(--r) + 4px); padding: 4px; gap: 4px; background: var(--surface); flex-wrap: wrap; }
+.switcher button { font: inherit; font-size: .95rem; border: 0; background: none; color: var(--ink); padding: .45rem .9rem; border-radius: var(--r); cursor: pointer; min-height: 44px; }
+.switcher button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.bar { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin: 1rem 0 2rem; position: sticky; top: 0; background: var(--bg); padding: .75rem 0; z-index: 2; border-bottom: 1px solid var(--line); }
+.list { display: grid; gap: 3rem; padding-bottom: 2rem; }
+.item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem; align-items: center; }
+@media (max-width: 760px) { .item { grid-template-columns: 1fr; } }
+.item .meta { display: flex; gap: .75rem; flex-wrap: wrap; }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: .75rem 0; }
+.tags li { font-family: var(--mono); font-size: .78rem; border: 1px solid var(--line); padding: .1rem .5rem; border-radius: var(--r); }
+.small-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; padding: 0; list-style: none; }
+.small-grid li { border: 1px solid var(--line); border-radius: var(--r); padding: 1rem; background: var(--surface); }
+[hidden] { display: none !important; }
+/* frames */
+.frame { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); overflow: hidden; box-shadow: 0 1px 0 var(--line); }
+.frame .chrome { display: flex; align-items: center; gap: .5rem; padding: .5rem .75rem; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.dots { display: flex; gap: 5px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: block; }
+.frame.web .url { flex: 1; background: var(--bg); border-radius: 4px; padding: .15rem .6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.frame.desktop { border-radius: 2px; } .frame.desktop .chrome { justify-content: space-between; background: var(--ink); color: var(--bg); }
+.frame .screen { aspect-ratio: 16 / 10; display: grid; place-content: center; text-align: center; padding: 1.5rem; gap: .5rem; }
+.frame .screen strong { font-size: clamp(1.4rem, 3vw, 2.2rem); letter-spacing: -.02em; }
+.frame.mobile { width: min(15rem, 70%); margin: 0 auto; border-radius: 2rem; border-width: 8px; border-color: var(--ink); padding-top: 1.2rem; position: relative; }
+.frame.mobile::before { content: ""; position: absolute; top: .45rem; left: 50%; width: 3.5rem; height: .35rem; margin-left: -1.75rem; border-radius: 1rem; background: var(--ink); }
+.frame.mobile .screen { aspect-ratio: 9 / 17; }
+.frame.roblox { background: #0e0f12; color: #f1f1ee; border-color: #2a2c33; position: relative; }
+.frame.roblox .hud { position: absolute; top: .6rem; left: .6rem; right: .6rem; display: flex; justify-content: space-between; font-family: var(--mono); font-size: .75rem; }
+.frame.roblox .hud span { background: rgba(0,0,0,.55); border: 1px solid #3a3c44; padding: .15rem .5rem; border-radius: 4px; }
+.frame.roblox .screen { background: repeating-linear-gradient(90deg, #15171b 0 39px, #1b1d22 39px 40px), #15171b; }
+/* article */
+article.case { max-width: 46rem; padding: 3rem 0; } article.case section { margin-top: 2rem; }
+.log { list-style: none; padding: 0; margin: 2rem 0; border-left: 2px solid var(--line); }
+.log > li { padding: 0 0 2rem 1.5rem; position: relative; }
+.log > li::before { content: ""; position: absolute; left: -7px; top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.log ul { list-style: none; padding: 0; margin: .5rem 0 0; font-family: var(--mono); font-size: .9rem; }
+.add { color: #12795a; } .chg { color: #9a6700; } .rem { color: #c4372c; }
+body[data-platform="roblox"] .add { color: #5bd6a4; }
+table.status { width: 100%; border-collapse: collapse; margin: 2rem 0; } table.status th, table.status td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--line); }
+.pill { font-family: var(--mono); font-size: .8rem; padding: .1rem .5rem; border-radius: 1rem; border: 1px solid currentColor; }
+.pill.up { color: #12795a; } .pill.slow { color: #9a6700; } .pill.down { color: #c4372c; }
+footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; margin-top: 4rem; }
+footer .wrap { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: space-between; }

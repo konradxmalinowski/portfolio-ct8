@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Frame from '../../components/Frame.astro';
+import { projects, platforms } from '../../data/projects';
+import { ui, prefix, langPaths } from '../../data/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = ui[lang]; const p = prefix(lang);
+const featured = projects.filter((x) => x.featured);
+const rest = projects.filter((x) => !x.featured);
+const tpl = lang === 'pl' ? '# projekt|# projekty' : '# project|# projects';
+---
+<Base lang={lang} title="Konrad Malinowski" path="/" current="work">
+  <section class="hero">
+    <p class="mono muted">Zduńska Wola, PL</p>
+    <h1>{t.role}</h1>
+    <p>{t.intro}</p>
+  </section>
+  <div class="bar">
+    <div class="switcher" role="group" aria-label={t.show} hidden>
+      <button type="button" data-platform="all" aria-pressed="true">{t.all}</button>
+      {platforms.map((pl) => <button type="button" data-platform={pl.id} aria-pressed="false">{pl.label}</button>)}
+    </div>
+    <span id="count" class="mono muted" aria-live="polite" data-tpl={tpl}></span>
+  </div>
+  <h2 class="skip">{t.projects}</h2>
+  <div class="list">
+    {featured.map((x) => (
+      <article class="item" data-item-platform={x.platform}>
+        <div>
+          <div class="meta mono muted"><span>{x.platform}</span><span>{x.year}</span></div>
+          <h3><a href={`${p}/projects/${x.slug}/`}>{x.title}</a></h3>
+          <p>{x.tagline[lang]}</p>
+          <p class="muted">{x.context[lang]}</p>
+          <ul class="tags">{x.stack.map((s) => <li>{s}</li>)}</ul>
+          <a href={`${p}/projects/${x.slug}/`}>{t.caseStudy}</a>
+        </div>
+        <Frame project={x} lang={lang} />
+      </article>
+    ))}
+  </div>
+  <h2 style="margin-top:3rem">{t.others}</h2>
+  <ul class="small-grid">
+    {rest.map((x) => (
+      <li data-item-platform={x.platform}>
+        <div class="meta mono muted"><span>{x.platform}</span> · <span>{x.year}</span></div>
+        <h3>{x.links[0] ? <a href={x.links[0].href}>{x.title}</a> : x.title}</h3>
+        <p>{x.tagline[lang]}</p>
+        <ul class="tags">{x.stack.map((s) => <li>{s}</li>)}</ul>
+      </li>
+    ))}
+  </ul>
+</Base>

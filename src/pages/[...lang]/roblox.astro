@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import Frame from '../../components/Frame.astro';
+import { projects } from '../../data/projects';
+import { ui, prefix, langPaths } from '../../data/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props; const t = ui[lang]; const p = prefix(lang);
+const game = projects.find((x) => x.slug === 'serwis-komputerowy')!;
+const devlog = lang === 'pl'
+  ? ['0.10.0: cała pętla gry działa od początku do końca w Studio', 'Gra opublikowana jako prywatne doświadczenie', 'Następny krok: ocena treści, materiały na stronę gry, publiczna premiera']
+  : ['0.10.0: the whole game loop runs end to end in Studio', 'Published as a private experience', 'Next: content rating, game page assets, public launch'];
+---
+<Base lang={lang} title={t.robloxTitle} path="/roblox/" current="roblox">
+  <div data-page-platform="roblox">
+    <section class="hero"><h1>{t.robloxTitle}</h1><p>{t.robloxIntro}</p></section>
+    <Frame project={game} lang={lang} />
+    <p style="margin-top:1.5rem">{game.tagline[lang]} <a href={`${p}/projects/${game.slug}/`}>{t.caseStudy}</a></p>
+    <h2 style="margin-top:3rem">{t.devlog}</h2>
+    <ol class="log">
+      <li><p class="mono muted">2026-12</p><ul>{devlog.map((d) => <li>{d}</li>)}</ul></li>
+    </ol>
+  </div>
+</Base>

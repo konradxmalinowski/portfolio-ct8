@@ -1,0 +1,27 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Frame from '../../../components/Frame.astro';
+import { projects } from '../../../data/projects';
+import { ui, prefix } from '../../../data/i18n';
+export function getStaticPaths() {
+  return projects.filter((x) => x.featured).flatMap((project) => [
+    { params: { lang: undefined, slug: project.slug }, props: { lang: 'en' as const, project } },
+    { params: { lang: 'pl', slug: project.slug }, props: { lang: 'pl' as const, project } },
+  ]);
+}
+const { lang, project: x } = Astro.props;
+const t = ui[lang]; const p = prefix(lang);
+---
+<Base lang={lang} title={x.title} description={x.tagline[lang]} path={`/projects/${x.slug}/`} current="work">
+  <article class="case" data-page-platform={x.platform}>
+    <p class="mono"><a href={`${p}/#${x.platform}`}>{t.back}</a></p>
+    <p class="mono muted">{x.platform} · {x.year}</p>
+    <h1>{x.title}</h1>
+    <p style="font-size:1.15rem">{x.tagline[lang]}</p>
+    <p class="muted">{x.context[lang]}</p>
+    <div style="margin:2rem 0"><Frame project={x} lang={lang} /></div>
+    <ul class="tags" aria-label={t.stack}>{x.stack.map((s) => <li>{s}</li>)}</ul>
+    {x.links.length > 0 && <p>{x.links.map((l) => <a href={l.href} style="margin-right:1rem">{l.label}</a>)}</p>}
+    {x.sections.map((s) => (<section><h2>{s.heading[lang]}</h2><p>{s.body[lang]}</p></section>))}
+  </article>
+</Base>

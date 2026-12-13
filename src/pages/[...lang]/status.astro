@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/projects';
+import { ui, langPaths } from '../../data/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props; const t = ui[lang];
+const checked = projects.filter((x) => x.statusUrl);
+---
+<Base lang={lang} title={t.statusTitle} path="/status/" current="status">
+  <section class="hero"><h1>{t.statusTitle}</h1><p>{t.statusIntro}</p></section>
+  <table class="status" id="status" data-up={t.up} data-slow={t.slow} data-down={t.down} data-fail={t.statusFail} data-lang={lang}>
+    <thead><tr><th scope="col">{lang === "pl" ? "Projekt" : "Project"}</th><th scope="col">URL</th><th scope="col">Status</th><th scope="col">ms</th></tr></thead>
+    <tbody>
+      {checked.map((x) => (
+        <tr data-url={x.statusUrl}><td>{x.title}</td><td class="mono"><a href={x.statusUrl}>{x.statusUrl!.replace(/^https:\/\//, '').replace(/\/$/, '')}</a></td><td class="st mono">{t.loading}</td><td class="ms mono"></td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="mono muted">{t.checked}: <span id="checked">-</span></p>
+  <script is:inline src="/status.js" defer></script>
+</Base>

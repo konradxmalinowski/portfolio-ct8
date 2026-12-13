@@ -1,0 +1,14 @@
+---
+import type { Project } from '../data/projects';
+interface Props { project: Project; lang: 'en' | 'pl' }
+const { project: p, lang } = Astro.props;
+---
+<div class={`frame ${p.platform}`} aria-hidden="true">
+  {p.platform === 'web' && <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">{p.frameUrl ?? p.slug}</span></div>}
+  {p.platform === 'desktop' && <div class="chrome"><span>{p.title}</span><span>_ □ x</span></div>}
+  {p.platform === 'roblox' && <div class="hud"><span>{p.hud}</span><span>v0.10.0</span></div>}
+  <div class="screen">
+    <strong>{p.title}</strong>
+    <span class="mono">{p.stack.slice(0, 3).join(' · ')}</span>
+  </div>
+</div>
