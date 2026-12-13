@@ -6,9 +6,16 @@ import { ui, prefix, langPaths } from '../../data/i18n';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props; const t = ui[lang]; const p = prefix(lang);
 const game = projects.find((x) => x.slug === 'serwis-komputerowy')!;
-const devlog = lang === 'pl'
-  ? ['0.10.0: cała pętla gry działa od początku do końca w Studio', 'Gra opublikowana jako prywatne doświadczenie', 'Następny krok: ocena treści, materiały na stronę gry, publiczna premiera']
-  : ['0.10.0: the whole game loop runs end to end in Studio', 'Published as a private experience', 'Next: content rating, game page assets, public launch'];
+const devlog = [
+  { v: '0.10.0', d: '2026-12-13', en: 'A Skip button for the tutorial, with a confirmation; skipped packs and the reward are granted at once.', pl: 'Przycisk Pomiń w samouczku z potwierdzeniem; pominięte paczki i nagroda trafiają od razu do gracza.' },
+  { v: '0.9.0', d: '2026-12-13', en: 'Fixes from a QA audit against a checklist: leaderboards recover after a failed save, chat spam limit with a kick, codes checked only on the server, currency validation. Tested with a full 6-player server for 8 minutes. Plus hints after idle time, the amount shown on every purchase, gamepad support in menus and vibration.', pl: 'Poprawki z audytu QA według checklisty: rankingi wracają po nieudanym zapisie, limit spamu z kickiem, kody sprawdzane tylko na serwerze, walidacja walut. Test na pełnym serwerze 6 graczy przez 8 minut. Do tego podpowiedzi po bezczynności, kwota przy każdym wydatku, obsługa pada w oknach i wibracje.' },
+  { v: '0.8.0', d: '2026-12-12', en: 'Friendlier interface: menu as tiles with icons, a How to play window that explains the loop in seven lines, a rebuilt benchmark with ranks, a ghost race and a verdict. Support for the Roblox Reduce motion setting.', pl: 'Przyjaźniejszy interfejs: menu jako kafelki z ikonami, okno Jak grać z całą pętlą gry w siedmiu wierszach, benchmark od nowa z rangą, wyścigiem z duchem i werdyktem. Obsługa ustawienia Roblox Ogranicz ruch.' },
+  { v: '0.7.0', d: '2026-12-12', en: "Fixes from a tester's notes: inventory with 3D part models and multi-sell, customers queue one behind another, Nunito fonts with full Polish characters, status icons with counters instead of text.", pl: 'Poprawki z notatek testera: magazyn z modelami 3D części i sprzedażą wielu naraz, klienci stoją w kolejce, czcionki Nunito z pełnymi polskimi znakami, ikony stanu z licznikiem zamiast napisów.' },
+  { v: '0.6.0', d: '2026-12-12', en: 'English version of the whole game and launch codes. A tag on GitHub now publishes the build to Roblox on its own.', pl: 'Angielska wersja całej gry i kody premierowe. Tag na GitHubie sam publikuje wersję na Roblox.' },
+  { v: '0.5.x', d: '2026-12-11', en: 'Readable pack odds in the shop (also on phones), player data deletion, game page icon and thumbnails, a fixed block mini game.', pl: 'Czytelne szanse w paczkach w Sklepie (także na telefonie), usuwanie danych gracza, ikona i miniatury strony gry, naprawiona mini gra z klockami.' },
+  { v: '0.5.0', d: '2026-12-11', en: 'Release process: CI, changelog, licence and a publishing checklist. Arcade look, mini games on monitors, phone layout that stays clear of the Roblox bar.', pl: 'Proces wydań: CI, changelog, licencja i procedura publikacji. Wygląd salonu gier, mini gry na monitorach, układ na telefon, który nie wchodzi pod pasek Robloxa.' },
+  { v: '0.4.0', d: '2026-12-10', en: 'First commit: code, design docs and assets. Settings, income stats, analytics and fixes from the first playtest.', pl: 'Pierwszy commit: kod, dokumentacja projektu i assety. Ustawienia, statystyki dochodu, analityka i poprawki z pierwszego testu rozgrywki.' },
+];
 ---
 <Base lang={lang} title={t.robloxTitle} path="/roblox/" current="roblox">
   <div data-page-platform="roblox">
@@ -16,8 +23,9 @@ const devlog = lang === 'pl'
     <Frame project={game} lang={lang} />
     <p style="margin-top:1.5rem">{game.tagline[lang]} <a href={`${p}/projects/${game.slug}/`}>{t.caseStudy}</a></p>
     <h2 style="margin-top:3rem">{t.devlog}</h2>
+    <p class="muted">{lang === 'pl' ? 'Repo jest prywatne. Każda zmiana idzie przez pull request, a wydanie z tagu publikuje się na Roblox samo. Następny krok: ocena treści i publiczna premiera.' : 'The repo is private. Every change goes through a pull request, and a tagged release publishes to Roblox on its own. Next: content rating and public launch.'}</p>
     <ol class="log">
-      <li><p class="mono muted">2026-12</p><ul>{devlog.map((d) => <li>{d}</li>)}</ul></li>
+      {devlog.map((e) => <li><p class="mono muted">v{e.v} · {e.d}</p><p>{lang === 'pl' ? e.pl : e.en}</p></li>)}
     </ol>
   </div>
 </Base>
