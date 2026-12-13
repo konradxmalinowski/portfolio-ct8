@@ -1,4 +1,5 @@
 <?php
+if (realpath($_SERVER["SCRIPT_FILENAME"] ?? "") === __FILE__) { http_response_code(404); exit; }
 // nginx na ct8 ignoruje Header z .htaccess, więc nagłówki wysyła PHP.
 function send_security_headers(string $type = 'text/html; charset=utf-8'): void {
     header('Strict-Transport-Security: max-age=31536000');
