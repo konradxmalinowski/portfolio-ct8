@@ -20,13 +20,14 @@ const tpl = lang === 'pl' ? '# projekt|# projekty' : '# project|# projects';
     <div class="switcher" role="group" aria-label={t.show} hidden>
       <button type="button" data-platform="all" aria-pressed="true">{t.all}</button>
       {platforms.map((pl) => <button type="button" data-platform={pl.id} aria-pressed="false">{pl.label}</button>)}
+      <button type="button" data-platform="ai" aria-pressed="false">AI</button>
     </div>
     <span id="count" class="mono muted" aria-live="polite" data-tpl={tpl}></span>
   </div>
   <h2 class="skip">{t.projects}</h2>
   <div class="list">
     {featured.map((x) => (
-      <article class="item" data-item-platform={x.platform}>
+      <article class="item" data-item-platform={x.platform} data-item-ai={x.ai ? "1" : undefined}>
         <div>
           <div class="meta mono muted"><span>{x.platform}</span><span>{x.year}</span></div>
           <h3><a href={`${p}/projects/${x.slug}/`}>{x.title}</a></h3>
@@ -42,7 +43,7 @@ const tpl = lang === 'pl' ? '# projekt|# projekty' : '# project|# projects';
   <h2 style="margin-top:3rem">{t.others}</h2>
   <ul class="small-grid">
     {rest.map((x) => (
-      <li data-item-platform={x.platform}>
+      <li data-item-platform={x.platform} data-item-ai={x.ai ? "1" : undefined}>
         <div class="meta mono muted"><span>{x.platform}</span> · <span>{x.year}</span></div>
         <h3>{x.links[0] ? <a href={x.links[0].href}>{x.title}</a> : x.title}</h3>
         <p>{x.tagline[lang]}</p>

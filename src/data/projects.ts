@@ -16,6 +16,7 @@ export interface Project {
   image?: string;
   hud?: string;
   featured: boolean;
+  ai?: boolean;
   sections: Section[];
   statusUrl?: string;
 }
@@ -25,6 +26,7 @@ const h = (en: string, pl: string): T => ({ en, pl });
 export const projects: Project[] = [
   {
     slug: 'lendly',
+    ai: true,
     title: 'Lendly',
     platform: 'web',
     year: '2026',
@@ -119,6 +121,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'zse-avatar',
+    ai: true,
     title: 'ZSE Avatar',
     platform: 'desktop',
     year: '2026',
@@ -155,6 +158,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'llm-security-scanner',
+    ai: true,
     title: 'LLM Security Scanner',
     image: '/media/llm-security-scanner.jpg',
     platform: 'desktop',

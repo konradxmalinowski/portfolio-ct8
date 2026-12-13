@@ -1,12 +1,12 @@
 (function () {
   var ids = ['web', 'desktop', 'mobile', 'roblox'];
   function apply(id) {
-    var valid = ids.indexOf(id) >= 0 ? id : 'all';
+    var valid = ids.indexOf(id) >= 0 || id === 'ai' ? id : 'all';
     document.body.dataset.platform = valid;
     var items = document.querySelectorAll('[data-item-platform]');
     var n = 0;
     items.forEach(function (el) {
-      var show = valid === 'all' || el.getAttribute('data-item-platform') === valid;
+      var show = valid === 'all' || (valid === 'ai' ? el.getAttribute('data-item-ai') === '1' : el.getAttribute('data-item-platform') === valid);
       el.hidden = !show; if (show && el.matches('.item')) n++;
     });
     document.querySelectorAll('.switcher button').forEach(function (b) {
