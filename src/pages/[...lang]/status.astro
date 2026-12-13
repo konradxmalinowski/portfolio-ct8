@@ -4,7 +4,7 @@ import { projects } from '../../data/projects';
 import { ui, langPaths } from '../../data/i18n';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props; const t = ui[lang];
-const checked = projects.filter((x) => x.statusUrl);
+const checked = [{ title: 'Portfolio', statusUrl: 'https://konrad.malinowski.ct8.pl/' }, ...projects.filter((x) => x.statusUrl)];
 ---
 <Base lang={lang} title={t.statusTitle} path="/status/" current="status">
   <section class="hero"><h1>{t.statusTitle}</h1><p>{t.statusIntro}</p></section>

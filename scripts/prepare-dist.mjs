@@ -23,7 +23,7 @@ mkdirSync(join(dist, '404'), { recursive: true });
 renameSync(join(dist, '404.html'), join(dist, '404', 'page.html'));
 walk(dist);
 if (!existsSync(join(dist, '404', 'page.html'))) throw new Error('404 page missing');
-const sites = projects.filter((x) => x.statusUrl).map((x) => x.statusUrl);
+const sites = ['https://konrad.malinowski.ct8.pl/', ...projects.filter((x) => x.statusUrl).map((x) => x.statusUrl)];
 writeFileSync(join(dist, 'api', 'status', 'sites.json'), JSON.stringify(sites));
 writeFileSync(join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://konrad.malinowski.ct8.pl/sitemap.xml\n');
 console.log('prepare-dist: ok');
