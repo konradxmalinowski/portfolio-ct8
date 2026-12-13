@@ -1,8 +1,8 @@
 import type { Lang } from './projects';
 export const ui = {
   en: {
-    role: 'Software engineer. Web, desktop, mobile and Roblox.',
-    intro: 'I build full-stack applications in Java, Spring Boot, Angular and React Native, and I am moving toward AI systems and their security. Student at ZSE Zduńska Wola, writing code since 2022.',
+    role: 'Full-Stack / Agentic AI Engineer. Web, desktop, mobile and Roblox.',
+    intro: 'Java and Spring Boot at the core, Angular and React Native on top, and more and more agentic AI and LLM security. Engineer at Aibron since 2025, student at ZSE Zduńska Wola. The long-term goal is AI solution architecture.',
     all: 'All', show: 'Show platform', projects: 'Projects', others: 'Also built',
     nav: { work: 'Work', log: 'Changelog', status: 'Status', roblox: 'Roblox' },
     count: (n: number) => `${n} ${n === 1 ? 'project' : 'projects'}`,
@@ -15,8 +15,8 @@ export const ui = {
     langSwitch: 'Polski',
   },
   pl: {
-    role: 'Programista. Web, desktop, mobile i Roblox.',
-    intro: 'Buduję aplikacje full-stack w Javie, Spring Boot, Angularze i React Native, a coraz bardziej idę w stronę systemów AI i ich bezpieczeństwa. Uczeń ZSE w Zduńskiej Woli, programuję od 2022 roku.',
+    role: 'Full-Stack / Agentic AI Engineer. Web, desktop, mobile i Roblox.',
+    intro: 'Java i Spring Boot w rdzeniu, Angular i React Native na wierzchu, a coraz więcej agentic AI i bezpieczeństwa LLM. Od 2025 inżynier w Aibron, uczeń ZSE w Zduńskiej Woli. Cel długoterminowy: architektura rozwiązań AI.',
     all: 'Wszystkie', show: 'Pokaż platformę', projects: 'Projekty', others: 'Poza tym',
     nav: { work: 'Projekty', log: 'Changelog', status: 'Status', roblox: 'Roblox' },
     count: (n: number) => `${n} ${n === 1 ? 'projekt' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'projekty' : 'projektów'}`,
