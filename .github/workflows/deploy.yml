@@ -1,0 +1,40 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://konrad.malinowski.ct8.pl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Upload over FTPS
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          lftp --env-password -u "$FTP_USER" -e "set ftp:ssl-force true; set ssl:verify-certificate false; set net:timeout 20; set net:max-retries 3; cd public_html; lcd dist; mirror -R --delete --exclude-glob _data/ --verbose=1; quit" "ftp://$FTP_HOST:21"
+      - name: Smoke test
+        run: |
+          for p in / /pl/ /log/ /roblox/ /status/ /api/status/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://konrad.malinowski.ct8.pl$p")
+            echo "$p $code"; test "$code" = 200
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' https://konrad.malinowski.ct8.pl/no-such-page/)" = 404
+          curl -sI https://konrad.malinowski.ct8.pl/ | grep -qi '^content-security-policy:'

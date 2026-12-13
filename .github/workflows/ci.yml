@@ -1,0 +1,28 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Lint PHP
+        run: find dist -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Check output
+        run: |
+          test -f dist/index.php
+          test -f dist/page.html
+          test -f dist/404/page.html
+          test -f dist/api/status/sites.json
+          test -f dist/sitemap.xml
+          ! find dist -name 'index.html' | grep -q .
