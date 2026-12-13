@@ -106,6 +106,7 @@ export const projects: Project[] = [
     stack: ['Luau', 'Roblox Studio', 'DataStore'],
     links: [],
     hud: '$ 12 400',
+    image: '/media/roblox.jpg',
     featured: true,
     sections: [
       { heading: h('Game loop', 'Pętla gry'), body: h(
