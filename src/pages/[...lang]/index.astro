@@ -53,25 +53,12 @@ const certs: [string, string, string][] = [
           <p>{x.tagline[lang]}</p>
           <p class="muted">{x.context[lang]}</p>
           <ul class="tags">{x.stack.map((s) => <li>{s}</li>)}</ul>
-          <p><a href={`${p}/projects/${x.slug}/`}>{t.caseStudy}</a>{x.links.filter((l) => l.label === 'GitHub').map((l) => <> · <a href={l.href}>GitHub</a></>)}</p>
+          <p><a href={`${p}/projects/${x.slug}/`}>{t.caseStudy}</a>{x.links.map((l) => <> · <a href={l.href}>{l.label}</a></>)}</p>
         </div>
         <Frame project={x} lang={lang} />
       </article>
     ))}
   </div>
-  <h2 style="margin-top:3rem">{t.others}</h2>
-  <p class="swipe-hint" aria-hidden="true">{lang === "pl" ? "Przesuń w bok" : "Swipe sideways"} &rarr;</p>
-  <ul class="small-grid">
-    {rest.map((x) => (
-      <li data-item-platform={x.platform} data-item-ai={x.ai ? "1" : undefined}>
-        <div class="meta mono muted"><span>{x.platform}</span> · <span>{x.year}</span></div>
-        <h3>{x.links[0] ? <a href={x.links[0].href}>{x.title}</a> : x.title}</h3>
-        <p>{x.tagline[lang]}</p>
-        <ul class="tags">{x.stack.map((s) => <li>{s}</li>)}</ul>
-        {x.links.length > 0 && <p class="mono">{x.links.map((l) => <a href={l.href} style="margin-right:.75rem">{l.label}</a>)}</p>}
-      </li>
-    ))}
-  </ul>
   <section class="skills">
     <h2>{lang === 'pl' ? 'Narzędzia' : 'Toolbox'}</h2>
     <dl>

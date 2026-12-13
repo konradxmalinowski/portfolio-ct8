@@ -152,9 +152,13 @@ export const projects: Project[] = [
     stack: ['Spring Boot', 'Eureka', 'Config Server', 'RabbitMQ', 'JWT'],
     links: [{ label: 'demo.educomfee.com', href: 'https://demo.educomfee.com' }],
     frameUrl: 'demo.educomfee.com',
-    featured: false,
+    featured: true,
+    image: '/media/educomfee.jpg',
     statusUrl: 'https://demo.educomfee.com',
-    sections: [],
+    sections: [
+      { heading: h('What it is', 'Co to jest'), body: h('One system for a school or tutoring business: separate accounts for the owner, teachers, students and parents, with lessons, payments and finances in one place.', 'Jeden system dla szkoły albo firmy korepetycyjnej: osobne konta dla właściciela, nauczycieli, uczniów i rodziców, a lekcje, płatności i finanse w jednym miejscu.') },
+      { heading: h('How it is built', 'Jak jest zbudowane'), body: h('Spring Boot microservices behind service discovery (Eureka) and a central Config Server, talking to each other over RabbitMQ, with JWT sign-in. Commercial work done with Aibron. The public demo runs on fake data with saving turned off.', 'Mikroserwisy Spring Boot z wykrywaniem usług (Eureka) i centralnym Config Serverem, komunikujące się przez RabbitMQ, logowanie przez JWT. Praca komercyjna z Aibron. Publiczne demo działa na fikcyjnych danych z wyłączonym zapisem.') },
+    ],
   },
   {
     slug: 'llm-security-scanner',
@@ -177,30 +181,8 @@ export const projects: Project[] = [
         'Gdy model-sędzia zawiódł, atak liczył się jako odparty, więc zepsuta konfiguracja wyglądała jak bezpieczna aplikacja. Teraz błąd sędziego jest raportowany jako błąd. Ten sam przegląd pokazał, że narzędzie zapisywało w swoim wyniku te same sekrety, które wykryło; teraz są maskowane.') },
     ],
   },
-  {
-    slug: 'devlog',
-    title: 'DevLog',
-    platform: 'web',
-    year: '2026',
-    tagline: h('A Django blog that documents its own build: REST API, TOTP two-factor login, rate limiting, RSS and comment moderation.', 'Blog w Django, który opisuje własną budowę: REST API, logowanie dwuskładnikowe TOTP, rate limiting, RSS i moderacja komentarzy.'),
-    context: h('Terminal-style UI, no CSS framework.', 'Interfejs w stylu terminala, bez frameworka CSS.'),
-    stack: ['Django 5.2', 'DRF', 'pyotp', 'django-axes'],
-    links: [{ label: 'GitHub', href: 'https://github.com/konradxmalinowski/django-blog' }],
-    featured: false,
-    sections: [],
-  },
-  {
-    slug: 'business-demos',
-    title: 'Business site demos',
-    platform: 'web',
-    year: '2026',
-    tagline: h('Four sites for local businesses: a garage, a hair salon, a plumber and a restaurant.', 'Cztery strony dla lokalnych firm: warsztat, fryzjer, hydraulik i restauracja.'),
-    context: h('Angular SSR and React + Vite, Tailwind.', 'Angular SSR i React + Vite, Tailwind.'),
-    stack: ['Angular', 'React', 'Vite', 'Tailwind CSS'],
-    links: [{ label: 'GitHub: demo-mechanik', href: 'https://github.com/konradxmalinowski/demo-mechanik' }, { label: 'GitHub: demo-fryzjer', href: 'https://github.com/konradxmalinowski/demo-fryzjer' }, { label: 'GitHub: demo-hydraulik', href: 'https://github.com/konradxmalinowski/demo-hydraulik' }, { label: 'GitHub: demo-restauracja', href: 'https://github.com/konradxmalinowski/demo-restauracja' }],
-    featured: false,
-    sections: [],
-  },
+
+
   {
     slug: 'zse-website',
     title: 'ZSE Zduńska Wola',
@@ -211,23 +193,15 @@ export const projects: Project[] = [
     stack: ['WordPress', 'Blocksy', 'PHP'],
     links: [{ label: 'zse-zdwola.pl', href: 'https://zse-zdwola.pl' }],
     frameUrl: 'zse-zdwola.pl',
-    featured: false,
+    featured: true,
+    image: '/media/zse-website.jpg',
     statusUrl: 'https://zse-zdwola.pl',
-    sections: [],
+    sections: [
+      { heading: h('What it is', 'Co to jest'), body: h('The official website of my school: news, the timetable, school rules and a link to the e-register, with sections for students and for parents.', 'Oficjalna strona mojej szkoły: aktualności, plan lekcji, prawo szkolne i link do e-dziennika, z działami dla ucznia i dla rodzica.') },
+      { heading: h('How it is built', 'Jak jest zbudowane'), body: h('WordPress with the Blocksy theme and custom PHP. The timetable is embedded straight into the site and content updates are automated, so staff do not have to copy things by hand. It also has an accessibility toolbar.', 'WordPress z motywem Blocksy i własnym PHP. Plan lekcji jest osadzony bezpośrednio w stronie, a aktualizacja treści jest zautomatyzowana, więc nikt nie musi przepisywać rzeczy ręcznie. Ma też pasek dostępności.') },
+    ],
   },
-  {
-    slug: 'calendar-timer',
-    title: 'Calendar Timer',
-    platform: 'web',
-    year: '2025',
-    tagline: h('WordPress plugin: events with a countdown to the next one, via a shortcode.', 'Wtyczka WordPress: wydarzenia z odliczaniem do najbliższego, przez shortcode.'),
-    context: h('Versions 1.1 to 1.3.', 'Wersje 1.1-1.3.'),
-    stack: ['PHP', 'WordPress', 'AJAX'],
-    links: [{ label: 'GitHub', href: 'https://github.com/konradxmalinowski/calendar-wp-extension' }],
-    frameUrl: 'wp-admin / calendar-timer',
-    featured: false,
-    sections: [],
-  },
+
 ];
 
 export const platforms: { id: Platform; label: string }[] = [
