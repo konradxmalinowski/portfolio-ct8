@@ -9,7 +9,7 @@
     "preview": "npm run build && php -S localhost:8080 -t dist"
   },
   "dependencies": {
-    "astro": "^7.5.1"
+    "astro": "^7.5.2"
   },
   "license": "MIT",
   "engines": {
