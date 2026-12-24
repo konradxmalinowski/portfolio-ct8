@@ -102,9 +102,9 @@ export const projects: Project[] = [
     platform: 'roblox',
     year: '2026',
     tagline: h('A Roblox tycoon: run a computer repair shop, build PCs from parts, fill an internet café.', 'Tycoon na Robloxie: prowadzisz serwis, składasz komputery z części i zapełniasz kafejkę.'),
-    context: h('Own game, version 0.10.0. Published as a private experience; public launch pending content rating.', 'Własna gra, wersja 0.10.0. Opublikowana jako prywatne doświadczenie; publiczna premiera czeka na ocenę treści.'),
+    context: h('Own game, version 0.13.1, public on Roblox as PC Repair Shop Tycoon. Up to 6 players on a server, in Polish and English.', 'Własna gra, wersja 0.13.1, publiczna na Robloxie. Do 6 graczy na serwerze, po polsku i angielsku.'),
     stack: ['Luau', 'Roblox Studio', 'DataStore'],
-    links: [],
+    links: [{ label: 'Roblox', href: 'https://www.roblox.com/games/138216897620967/Serwis-komputerowy' }],
     hud: '$ 12 400',
     image: '/media/roblox.jpg',
     featured: true,
@@ -113,11 +113,11 @@ export const projects: Project[] = [
         'Parcels arrive on a delivery belt. You unpack them (nine rarity tiers), assemble computers from five parts and place them in the café, where they earn money even when you are offline. Earnings buy better deliveries, a bigger shop, overclocking, stage shows and benchmarks.',
         'Paczki przyjeżdżają taśmą. Rozpakowujesz je (9 tierów rzadkości), składasz komputery z 5 części i stawiasz w kafejce, gdzie zarabiają także wtedy, gdy nie grasz. Za zarobki kupujesz lepsze dostawy, większy lokal, podkręcanie, pokazy na scenie i benchmarki.') },
       { heading: h('Systems', 'Systemy'), body: h(
-        'Repairs and overclocking, NPC customer orders, recycling, a model catalogue with rewards, player voting on stage shows, benchmark leaderboards, trading between players, a market, seasons, career, prestige with five showrooms, a tutorial and layouts for both PC and phone.',
-        'Naprawy i podkręcanie, zlecenia od klientów NPC, recykling, katalog modeli z nagrodami, głosowanie graczy na pokazach, rankingi benchmarków, handel między graczami, giełda, sezony, kariera, prestiż z pięcioma salonami, samouczek i układ dla PC i telefonu.') },
+        'Repairs and overclocking, NPC customer orders (some urgent, with a cash bonus for a streak), recycling, a model catalogue with rewards, player voting on stage shows, benchmark leaderboards, trading between players, a market, seasons, career, prestige with five showrooms, a tutorial and layouts for both PC and phone.',
+        'Naprawy i podkręcanie, zlecenia od klientów NPC (część pilnych, z premią za serię), recykling, katalog modeli z nagrodami, głosowanie graczy na pokazach, rankingi benchmarków, handel między graczami, giełda, sezony, kariera, prestiż z pięcioma salonami, samouczek i układ dla PC i telefonu.') },
       { heading: h('Key decisions', 'Kluczowe decyzje'), body: h(
-        'Nothing is sold for Robux. Two currencies, both earned in play: cash from the shop and tokens from quests, orders and codes. The server runs its own test suite on start and prints the result in Studio output.',
-        'Nic nie jest sprzedawane za Robux. Dwie waluty, obie zdobywane w grze: gotówka ze sklepu i żetony z zadań, zleceń i kodów. Serwer przy starcie uruchamia własne testy i wypisuje wynik w Output w Studio.') },
+        'Robux buys passes, boosters and a one-time Founder pack. It never buys cash, tokens or parcels, because parcels are random. Both currencies come from playing: cash from the shop, tokens from quests, orders and codes. The server runs its own test suite on start and prints the result in Studio output.',
+        'Za Robux są przepustki, boostery i jednorazowy Pakiet założyciela. Gotówki, żetonów ani paczek nie da się kupić, bo zawartość paczek jest losowa. Obie waluty zdobywa się w grze: gotówkę w serwisie, żetony z zadań, zleceń i kodów. Serwer przy starcie uruchamia własne testy i wypisuje wynik w Output w Studio.') },
     ],
   },
   {

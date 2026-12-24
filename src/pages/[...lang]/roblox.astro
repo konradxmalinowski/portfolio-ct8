@@ -13,6 +13,10 @@ const gallery = [
   ['plac', 'Outside the shop', 'Plac przed serwisem'],
 ] as const;
 const devlog = [
+  { v: '0.13.1', d: '2026-12-23', en: 'The item in your hand is now the real part or parcel model instead of a plain block. The T key puts it back into the inventory.', pl: 'W ręce widać prawdziwy model części albo paczki zamiast jednolitego bloku. Klawisz T odkłada rzecz do magazynu.' },
+  { v: '0.13.0', d: '2026-12-22', en: 'A bar with your nearest goal that points the way when clicked, and a career XP bar. Urgent orders pay 1.5 times more, and each order in a streak adds 10% cash, up to 50%.', pl: 'Pasek najbliższego celu, który po kliknięciu pokazuje drogę, i pasek XP kariery. Pilne zlecenia płacą 1,5 raza więcej, a każde kolejne w serii dodaje 10% gotówki, najwyżej 50%.' },
+  { v: '0.12.x', d: '2026-12-22', en: 'Robux tab in the shop: passes, boosters and the Founder pack. Express delivery went off sale for Robux two versions later, because it sped up random parcels. Customers got faces, hair and clothes. New game icon and thumbnails.', pl: 'Zakładka Robux w sklepie: przepustki, boostery i Pakiet założyciela. Ekspresowa dostawa zniknęła ze sprzedaży za Robux dwie wersje później, bo przyspieszała losowe paczki. Klienci dostali twarze, fryzury i ubrania. Nowa ikona i miniatury gry.' },
+  { v: '0.11.x', d: '2026-12-20', en: 'A phone and a counter for customer orders, portals between parts of the map, a profile with your avatar and your own shop name on the sign. Staff and visitors look like your Roblox friends.', pl: 'Telefon i lada ze zleceniami, portale między częściami mapy, profil z avatarem i własną nazwą lokalu na szyldzie. Pracownicy i zwiedzający wyglądają jak Twoi znajomi z Robloxa.' },
   { v: '0.10.0', d: '2026-12-13', en: 'A Skip button for the tutorial, with a confirmation; skipped packs and the reward are granted at once.', pl: 'Przycisk Pomiń w samouczku z potwierdzeniem; pominięte paczki i nagroda trafiają od razu do gracza.' },
   { v: '0.9.0', d: '2026-12-13', en: 'Fixes from a QA audit against a checklist: leaderboards recover after a failed save, chat spam limit with a kick, codes checked only on the server, currency validation. Tested with a full 6-player server for 8 minutes. Plus hints after idle time, the amount shown on every purchase, gamepad support in menus and vibration.', pl: 'Poprawki z audytu QA według checklisty: rankingi wracają po nieudanym zapisie, limit spamu z kickiem, kody sprawdzane tylko na serwerze, walidacja walut. Test na pełnym serwerze 6 graczy przez 8 minut. Do tego podpowiedzi po bezczynności, kwota przy każdym wydatku, obsługa pada w oknach i wibracje.' },
   { v: '0.8.0', d: '2026-12-12', en: 'Friendlier interface: menu as tiles with icons, a How to play window that explains the loop in seven lines, a rebuilt benchmark with ranks, a ghost race and a verdict. Support for the Roblox Reduce motion setting.', pl: 'Przyjaźniejszy interfejs: menu jako kafelki z ikonami, okno Jak grać z całą pętlą gry w siedmiu wierszach, benchmark od nowa z rangą, wyścigiem z duchem i werdyktem. Obsługa ustawienia Roblox Ogranicz ruch.' },
@@ -27,7 +31,7 @@ const devlog = [
   <div data-page-platform="roblox">
     <section class="hero"><h1>{t.robloxTitle}</h1><p>{t.robloxIntro}</p></section>
     <Frame project={game} lang={lang} />
-    <p style="margin-top:1.5rem">{game.tagline[lang]} <a href={`${p}/projects/${game.slug}/`}>{t.caseStudy}</a></p>
+    <p style="margin-top:1.5rem">{game.tagline[lang]} <a href={`${p}/projects/${game.slug}/`}>{t.caseStudy}</a> · <a href={game.links[0].href}>{lang === 'pl' ? 'Zagraj na Robloxie' : 'Play on Roblox'}</a></p>
     <h2 style="margin-top:3rem">{lang === 'pl' ? 'Galeria' : 'Gallery'}</h2>
     <ul class="rbx-gallery">
       {gallery.map(([f, en, pl]) => (
@@ -35,7 +39,7 @@ const devlog = [
       ))}
     </ul>
     <h2 style="margin-top:3rem">{t.devlog}</h2>
-    <p class="muted">{lang === 'pl' ? 'Repo jest prywatne. Każda zmiana idzie przez pull request, a wydanie z tagu publikuje się na Roblox samo. Następny krok: ocena treści i publiczna premiera.' : 'The repo is private. Every change goes through a pull request, and a tagged release publishes to Roblox on its own. Next: content rating and public launch.'}</p>
+    <p class="muted">{lang === 'pl' ? 'Gra jest publiczna, repo prywatne. GitHub Actions sprawdza każdy push, a wydanie z tagu publikuje się na Roblox samo.' : 'The game is public, the repo is private. GitHub Actions checks every push, and a tagged release publishes to Roblox on its own.'}</p>
     <ol class="log">
       {devlog.map((e) => <li><p class="mono muted">v{e.v} · {e.d}</p><p>{lang === 'pl' ? e.pl : e.en}</p></li>)}
     </ol>

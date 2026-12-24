@@ -6,7 +6,7 @@ export interface LogEntry { version: string; date: string; title: T; added: T[];
 
 export const log: LogEntry[] = [
   { version: '4.1', date: '2026-12', title: h('Roblox and this site', 'Roblox i ta strona'),
-    added: [h('Serwis komputerowy 0.10.0: full game loop playable in Studio', 'Serwis komputerowy 0.10.0: cała pętla gry działa w Studio'), h('This portfolio, on ct8', 'To portfolio, na ct8')], changed: [], removed: [] },
+    added: [h('Serwis komputerowy: my Roblox tycoon, public on Roblox', 'Serwis komputerowy: mój tycoon, publiczny na Robloxie'), h('This portfolio, on ct8', 'To portfolio, na ct8')], changed: [], removed: [] },
   { version: '4.0', date: '2026-11', title: h('Direction: AI Solution Architecture', 'Kierunek: AI Solution Architecture'),
     added: [h('Agentic AI, LLM security, system design', 'Agentic AI, bezpieczeństwo LLM, system design')], changed: [h('Full-stack stays, architecture becomes the goal', 'Full-stack zostaje, celem staje się architektura')], removed: [] },
   { version: '3.3', date: '2026-08', title: h('First professional certificate', 'Pierwsza kwalifikacja zawodowa'),
