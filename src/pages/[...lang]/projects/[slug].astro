@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Frame from '../../../components/Frame.astro';
-import { projects } from '../../../data/projects';
+import { projects, inLang } from '../../../data/projects';
 import { ui, prefix } from '../../../data/i18n';
 export function getStaticPaths() {
   return projects.filter((x) => x.featured).flatMap((project) => [
@@ -21,7 +21,7 @@ const t = ui[lang]; const p = prefix(lang);
     <p class="muted">{x.context[lang]}</p>
     <div style="margin:2rem 0"><Frame project={x} lang={lang} /></div>
     <ul class="tags" aria-label={t.stack}>{x.stack.map((s) => <li>{s}</li>)}</ul>
-    {x.links.length > 0 && <p>{x.links.map((l) => <a href={l.href} style="margin-right:1rem">{l.label}</a>)}</p>}
+    {x.links.length > 0 && <p>{x.links.map((l) => <a href={inLang(l.href, lang)} style="margin-right:1rem">{inLang(l.label, lang)}</a>)}</p>}
     {x.sections.map((s) => (<section><h2>{s.heading[lang]}</h2><p>{s.body[lang]}</p></section>))}
   </article>
 </Base>

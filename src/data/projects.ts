@@ -11,7 +11,7 @@ export interface Project {
   tagline: T;
   context: T;
   stack: string[];
-  links: { label: string; href: string }[];
+  links: { label: string | T; href: string | T }[];
   frameUrl?: string;
   image?: string;
   hud?: string;
@@ -22,6 +22,10 @@ export interface Project {
 }
 
 const h = (en: string, pl: string): T => ({ en, pl });
+
+export const inLang = (value: string | T, lang: Lang) => (typeof value === 'string' ? value : value[lang]);
+
+const projectPage = (en: string, pl: string = en) => ({ label: h('Project page', 'Strona projektu'), href: h(en, pl) });
 
 export const projects: Project[] = [
   {
@@ -62,7 +66,7 @@ export const projects: Project[] = [
     tagline: h('Universities, a city guide, scholarships, student discounts and a cost-of-living calculator for Łódź in one offline-friendly app.', 'Uczelnie, przewodnik po mieście, stypendia, zniżki i kalkulator kosztów życia w Łodzi w jednej aplikacji działającej offline.'),
     context: h('APPetyt na studiowanie w Łodzi, University of Łódź, Łódź IT Days, November 2025. Top 3 of 13 teams.', 'APPetyt na studiowanie w Łodzi, Uniwersytet Łódzki, Łódź IT Days, listopad 2025. TOP 3 z 13 zespołów.'),
     stack: ['React Native', 'Expo SDK 54', 'TypeScript', 'CARTO maps'],
-    links: [{ label: 'GitHub', href: 'https://github.com/konradxmalinowski/StudyLodz' }, { label: 'Project page', href: 'https://konradxmalinowski.github.io/StudyLodz/' }],
+    links: [{ label: 'GitHub', href: 'https://github.com/konradxmalinowski/StudyLodz' }, projectPage('https://konradxmalinowski.github.io/StudyLodz/')],
     hud: 'StudyLodz',
     featured: true,
     statusUrl: 'https://konradxmalinowski.github.io/StudyLodz/',
@@ -82,9 +86,9 @@ export const projects: Project[] = [
     platform: 'mobile',
     year: '2026',
     tagline: h('Log a workout in seconds, then see whether the plan is working.', 'Zapis treningu w kilka sekund, a potem odpowiedź, czy plan działa.'),
-    context: h('Personal project, in progress: foundation, CI and the design system are done, feature screens come next.', 'Projekt własny, w trakcie: fundament, CI i design system są gotowe, ekrany funkcji są następne.'),
-    stack: ['React Native', 'Expo', 'TypeScript', 'SQLite'],
-    links: [{ label: 'GitHub', href: 'https://github.com/konradxmalinowski/gymtracker' }],
+    context: h('Personal project. A free Android app with open code, released as an APK on GitHub.', 'Projekt własny. Darmowa aplikacja na Androida z otwartym kodem, wydawana jako plik APK na GitHubie.'),
+    stack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room', 'Hilt', 'Coroutines'],
+    links: [projectPage('https://konradxmalinowski.github.io/gymtracker/', 'https://konradxmalinowski.github.io/gymtracker/pl/'), { label: 'GitHub', href: 'https://github.com/konradxmalinowski/gymtracker' }],
     hud: 'GymTracker',
     featured: true,
     sections: [
@@ -92,8 +96,11 @@ export const projects: Project[] = [
         'Simple loggers record sets but say nothing about progress; smart planners are slow to use between sets. The one promise GymTracker is designed around: logging a set takes 2-3 seconds.',
         'Proste aplikacje zapisują serie, ale nic nie mówią o postępie; rozbudowane planery są za wolne w obsłudze między seriami. GymTracker jest zbudowany wokół jednej obietnicy: zapis serii trwa 2-3 sekundy.') },
       { heading: h('Key decisions', 'Kluczowe decyzje'), body: h(
-        'Offline only: no backend, no accounts, no cloud. All data lives on the phone, so the app works in a basement gym with no signal. Dark mode only. Hevy, Strong and Alpha Progression were analysed before the first screen was drawn.',
-        'Tylko offline: bez backendu, kont i chmury. Wszystkie dane są na telefonie, więc aplikacja działa w piwnicznej siłowni bez zasięgu. Tylko ciemny motyw. Przed pierwszym ekranem przeanalizowałem Hevy, Strong i Alpha Progression.') },
+        'No backend and no accounts. The log is a database on the phone, so the app works in a basement gym with no signal, and it goes online only to look for its own updates. Hevy, Strong and Alpha Progression were analysed before the first screen was drawn.',
+        'Bez backendu i kont. Dziennik to baza danych w telefonie, więc aplikacja działa w piwnicznej siłowni bez zasięgu, a z internetem łączy się tylko po własne aktualizacje. Przed pierwszym ekranem przeanalizowałem Hevy, Strong i Alpha Progression.') },
+      { heading: h('What changed', 'Co się zmieniło'), body: h(
+        'The first version was written in React Native and Expo. Version 2 is native Android, written again in Kotlin with Jetpack Compose. History moves over from the old app in a backup file.',
+        'Pierwsza wersja powstała w React Native i Expo. Wersja 2 to natywny Android, napisany od nowa w Kotlinie z Jetpack Compose. Historię ze starej aplikacji przenosi plik kopii.') },
     ],
   },
   {
@@ -129,7 +136,7 @@ export const projects: Project[] = [
     tagline: h('A talking AI ambassador for my school, running fully offline on one 8 GB graphics card.', 'Mówiący ambasador AI mojej szkoły, działający w całości lokalnie na jednej karcie 8 GB.'),
     context: h('Built for the school stand on Patron Day. Polish only, no paid APIs.', 'Zrobiony na stoisko szkoły w Dniu Patrona. Po polsku, bez płatnych API.'),
     stack: ['Python', 'Whisper', 'RAG', 'Ollama', 'Piper', 'wav2lip', 'WebRTC', 'Docker'],
-    links: [{ label: 'GitHub', href: 'https://github.com/konradxmalinowski/zse-avatar' }],
+    links: [projectPage('https://konradxmalinowski.github.io/zse-avatar/en/', 'https://konradxmalinowski.github.io/zse-avatar/'), { label: 'GitHub', href: 'https://github.com/konradxmalinowski/zse-avatar' }],
     featured: true,
     sections: [
       { heading: h('How it works', 'Jak działa'), body: h(

@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Frame from '../../components/Frame.astro';
-import { projects } from '../../data/projects';
+import { projects, inLang } from '../../data/projects';
 import { ui, prefix, langPaths } from '../../data/i18n';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props; const t = ui[lang]; const p = prefix(lang);
@@ -31,7 +31,7 @@ const devlog = [
   <div data-page-platform="roblox">
     <section class="hero"><h1>{t.robloxTitle}</h1><p>{t.robloxIntro}</p></section>
     <Frame project={game} lang={lang} />
-    <p style="margin-top:1.5rem">{game.tagline[lang]} <a href={`${p}/projects/${game.slug}/`}>{t.caseStudy}</a> · <a href={game.links[0].href}>{lang === 'pl' ? 'Zagraj na Robloxie' : 'Play on Roblox'}</a></p>
+    <p style="margin-top:1.5rem">{game.tagline[lang]} <a href={`${p}/projects/${game.slug}/`}>{t.caseStudy}</a> · <a href={inLang(game.links[0].href, lang)}>{lang === 'pl' ? 'Zagraj na Robloxie' : 'Play on Roblox'}</a></p>
     <h2 style="margin-top:3rem">{lang === 'pl' ? 'Galeria' : 'Gallery'}</h2>
     <ul class="rbx-gallery">
       {gallery.map(([f, en, pl]) => (
