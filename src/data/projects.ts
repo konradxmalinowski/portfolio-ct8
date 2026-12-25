@@ -14,6 +14,7 @@ export interface Project {
   links: { label: string | T; href: string | T }[];
   frameUrl?: string;
   image?: string;
+  screens?: { src: string; alt: T }[];
   hud?: string;
   featured: boolean;
   ai?: boolean;
@@ -66,8 +67,15 @@ export const projects: Project[] = [
     tagline: h('Universities, a city guide, scholarships, student discounts and a cost-of-living calculator for Łódź in one offline-friendly app.', 'Uczelnie, przewodnik po mieście, stypendia, zniżki i kalkulator kosztów życia w Łodzi w jednej aplikacji działającej offline.'),
     context: h('APPetyt na studiowanie w Łodzi, University of Łódź, Łódź IT Days, November 2025. Top 3 of 13 teams.', 'APPetyt na studiowanie w Łodzi, Uniwersytet Łódzki, Łódź IT Days, listopad 2025. TOP 3 z 13 zespołów.'),
     stack: ['React Native', 'Expo SDK 54', 'TypeScript', 'CARTO maps'],
-    links: [{ label: 'GitHub', href: 'https://github.com/konradxmalinowski/StudyLodz' }, projectPage('https://konradxmalinowski.github.io/StudyLodz/')],
+    links: [{ label: 'GitHub', href: 'https://github.com/konradxmalinowski/StudyLodz' }, projectPage('https://konradxmalinowski.github.io/StudyLodz/en/', 'https://konradxmalinowski.github.io/StudyLodz/')],
     hud: 'StudyLodz',
+    image: '/media/studylodz-city.jpg',
+    screens: [
+      { src: '/media/studylodz-city.jpg', alt: h('City screen: photos of Łódź and the start of its description', 'Ekran miasta: zdjęcia Łodzi i początek opisu') },
+      { src: '/media/studylodz-universities.jpg', alt: h('University guide with search and filters', 'Przewodnik po uczelniach z wyszukiwarką i filtrami') },
+      { src: '/media/studylodz-costs.jpg', alt: h('Living cost calculator with sliders and a pie chart', 'Kalkulator kosztów życia z suwakami i wykresem kołowym') },
+      { src: '/media/studylodz-discounts.jpg', alt: h('List of student discounts with addresses', 'Lista zniżek studenckich z adresami') },
+    ],
     featured: true,
     statusUrl: 'https://konradxmalinowski.github.io/StudyLodz/',
     sections: [
@@ -90,6 +98,13 @@ export const projects: Project[] = [
     stack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room', 'Hilt', 'Coroutines'],
     links: [projectPage('https://konradxmalinowski.github.io/gymtracker/', 'https://konradxmalinowski.github.io/gymtracker/pl/'), { label: 'GitHub', href: 'https://github.com/konradxmalinowski/gymtracker' }],
     hud: 'GymTracker',
+    image: '/media/gymtracker-workout.jpg',
+    screens: [
+      { src: '/media/gymtracker-today.jpg', alt: h('Today: the next workout with its exercises, and this week', 'Dzisiaj: następny trening z ćwiczeniami i ten tydzień') },
+      { src: '/media/gymtracker-workout.jpg', alt: h('Workout in progress: logged sets, the rest timer and the next set', 'Trening w toku: zapisane serie, licznik przerwy i następna seria') },
+      { src: '/media/gymtracker-progress.jpg', alt: h('Progress: what improved over three months and by how much', 'Postępy: co poprawiło się przez trzy miesiące i o ile') },
+      { src: '/media/gymtracker-exercises.jpg', alt: h('Exercise library with search and filters', 'Biblioteka ćwiczeń z wyszukiwarką i filtrami') },
+    ],
     featured: true,
     sections: [
       { heading: h('Problem', 'Problem'), body: h(
@@ -137,6 +152,7 @@ export const projects: Project[] = [
     context: h('Built for the school stand on Patron Day. Polish only, no paid APIs.', 'Zrobiony na stoisko szkoły w Dniu Patrona. Po polsku, bez płatnych API.'),
     stack: ['Python', 'Whisper', 'RAG', 'Ollama', 'Piper', 'wav2lip', 'WebRTC', 'Docker'],
     links: [projectPage('https://konradxmalinowski.github.io/zse-avatar/en/', 'https://konradxmalinowski.github.io/zse-avatar/'), { label: 'GitHub', href: 'https://github.com/konradxmalinowski/zse-avatar' }],
+    image: '/media/zse-avatar.jpg',
     featured: true,
     sections: [
       { heading: h('How it works', 'Jak działa'), body: h(

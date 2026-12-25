@@ -19,7 +19,9 @@ const t = ui[lang]; const p = prefix(lang);
     <h1>{x.title}</h1>
     <p style="font-size:1.15rem">{x.tagline[lang]}</p>
     <p class="muted">{x.context[lang]}</p>
-    <div style="margin:2rem 0"><Frame project={x} lang={lang} /></div>
+    {x.screens
+      ? <ul class="screens">{x.screens.map((s) => <li><img src={s.src} alt={s.alt[lang]} width="540" height="1180" decoding="async" /></li>)}</ul>
+      : <div style="margin:2rem 0"><Frame project={x} lang={lang} /></div>}
     <ul class="tags" aria-label={t.stack}>{x.stack.map((s) => <li>{s}</li>)}</ul>
     {x.links.length > 0 && <p>{x.links.map((l) => <a href={inLang(l.href, lang)} style="margin-right:1rem">{inLang(l.label, lang)}</a>)}</p>}
     {x.sections.map((s) => (<section><h2>{s.heading[lang]}</h2><p>{s.body[lang]}</p></section>))}
