@@ -66,7 +66,7 @@ export const projects: Project[] = [
     year: '2025',
     tagline: h('Universities, a city guide, scholarships, student discounts and a cost-of-living calculator for Łódź in one offline-friendly app.', 'Uczelnie, przewodnik po mieście, stypendia, zniżki i kalkulator kosztów życia w Łodzi w jednej aplikacji działającej offline.'),
     context: h('APPetyt na studiowanie w Łodzi, University of Łódź, Łódź IT Days, November 2025. Top 3 of 13 teams.', 'APPetyt na studiowanie w Łodzi, Uniwersytet Łódzki, Łódź IT Days, listopad 2025. TOP 3 z 13 zespołów.'),
-    stack: ['React Native', 'Expo SDK 54', 'TypeScript', 'CARTO maps'],
+    stack: ['React Native', 'Expo SDK 54', 'TypeScript', 'MapLibre'],
     links: [{ label: 'GitHub', href: 'https://github.com/konradxmalinowski/StudyLodz' }, projectPage('https://konradxmalinowski.github.io/StudyLodz/en/', 'https://konradxmalinowski.github.io/StudyLodz/')],
     hud: 'StudyLodz',
     image: '/media/studylodz-city.jpg',
@@ -84,8 +84,8 @@ export const projects: Project[] = [
         'Kandydaci porównują miasta, nie tylko uczelnie. Zadanie: aplikacja, która pokazuje przyszłemu studentowi, jak naprawdę wygląda nauka i życie w Łodzi.') },
       { heading: h('Result', 'Wynik'), body: h('One of three finalists out of thirteen teams.', 'Jeden z trzech finalistów na trzynaście zespołów.') },
       { heading: h('What broke', 'Co się zepsuło'), body: h(
-        'The map went through three versions. Google Maps came out for OpenStreetMap, then the OSM tiles had to go too, because their usage policy does not allow an app like this to load them, so the app now uses CARTO tiles. The campus pins were up to 2 km off until 1.1.0, when they were checked against OpenStreetMap.',
-        'Mapa miała trzy wersje. Google Maps zastąpiłem OpenStreetMap, potem trzeba było zrezygnować także z kafelków OSM, bo ich zasady nie pozwalają na takie użycie w aplikacji, więc teraz są kafelki CARTO. Pinezki uczelni stały nawet 2 km obok, poprawiłem je w wersji 1.1.0 według OpenStreetMap.') },
+        'The map went through four versions. Google Maps came out for OpenStreetMap, then the OSM tiles had to go too, because their usage policy does not allow an app like this to load them, so CARTO took over until it began to require a key. Now OpenFreeMap serves the tiles. The campus pins were up to 2 km off until 1.1.0, when they were checked against OpenStreetMap.',
+        'Mapa miała cztery wersje. Google Maps zastąpiłem OpenStreetMap, potem trzeba było zrezygnować także z kafelków OSM, bo ich zasady nie pozwalają na takie użycie w aplikacji, więc weszło CARTO, dopóki nie zaczęło wymagać klucza. Teraz kafelki daje OpenFreeMap. Pinezki uczelni stały nawet 2 km obok, poprawiłem je w wersji 1.1.0 według OpenStreetMap.') },
     ],
   },
   {
