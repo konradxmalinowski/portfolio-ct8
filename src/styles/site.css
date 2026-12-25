@@ -72,6 +72,9 @@ footer .wrap { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: spa
 .frame .shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
 .frame.mobile:has(.shot) { padding-top: 0; } .frame.mobile:has(.shot)::before { display: none; }
 .frame.mobile .shot { aspect-ratio: 540 / 1180; }
+.shots { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: 1rem; }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 2px; }
+.shots span { display: block; margin-top: .35rem; font-size: .85rem; }
 .screens { list-style: none; margin: 2rem 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .screens img { display: block; width: 100%; height: auto; aspect-ratio: 540 / 1180; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 1rem; }
 @media (max-width: 760px) { .screens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

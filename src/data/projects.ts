@@ -14,6 +14,8 @@ export interface Project {
   links: { label: string | T; href: string | T }[];
   frameUrl?: string;
   image?: string;
+  imageHeight?: number;
+  shots?: { src: string; alt: T }[];
   screens?: { src: string; alt: T }[];
   hud?: string;
   featured: boolean;
@@ -148,22 +150,29 @@ export const projects: Project[] = [
     title: 'ZSE Avatar',
     platform: 'desktop',
     year: '2026',
-    tagline: h('A talking AI ambassador for my school, running fully offline on one 8 GB graphics card.', 'Mówiący ambasador AI mojej szkoły, działający w całości lokalnie na jednej karcie 8 GB.'),
-    context: h('Built for the school stand on Patron Day. Polish only, no paid APIs.', 'Zrobiony na stoisko szkoły w Dniu Patrona. Po polsku, bez płatnych API.'),
-    stack: ['Python', 'Whisper', 'RAG', 'Ollama', 'Piper', 'wav2lip', 'WebRTC', 'Docker'],
+    tagline: h('A talking AI ambassador for my school, running on one ordinary computer.', 'Mówiący ambasador AI mojej szkoły, działający na jednym zwykłym komputerze.'),
+    context: h('Built for the school stand on Patron Day, then rebuilt as version 2.0 for Windows and Linux. Speaks Polish, no paid APIs, open source.', 'Zrobiony na stoisko szkoły w Dniu Patrona, potem przebudowany jako wersja 2.0 na Windows i Linux. Mówi po polsku, bez płatnych API, z otwartym kodem.'),
+    stack: ['Rust', 'Tauri 2', 'React', 'RAG', 'Parakeet', 'Qwen3.5', 'llama.cpp', 'Piper', 'LivePortrait'],
     links: [projectPage('https://konradxmalinowski.github.io/zse-avatar/en/', 'https://konradxmalinowski.github.io/zse-avatar/'), { label: 'GitHub', href: 'https://github.com/konradxmalinowski/zse-avatar' }],
-    image: '/media/zse-avatar.jpg',
+    image: '/media/zse-avatar-talk.jpg',
+    imageHeight: 800,
+    shots: [
+      { src: '/media/zse-avatar-setup.jpg', alt: h('Setup: choosing a language model that fits the computer', 'Konfiguracja: wybór modelu językowego, który pasuje do komputera') },
+    ],
     featured: true,
     sections: [
       { heading: h('How it works', 'Jak działa'), body: h(
-        'Speech recognition with Whisper, answers from a knowledge base about the school through a local model in Ollama, speech synthesis with Piper, lip-sync with wav2lip, and picture and sound streamed to the browser over WebRTC. One PowerShell command installs it on a fresh Windows machine.',
-        'Rozpoznawanie mowy przez Whisper, odpowiedzi z bazy wiedzy o szkole przez lokalny model w Ollamie, synteza mowy w Piper, ruch ust w wav2lip, a obraz i dźwięk lecą do przeglądarki przez WebRTC. Na nowym Windowsie instaluje się jednym poleceniem w PowerShellu.') },
+        'You ask by voice or by typing. Parakeet turns speech into text. Common questions get one of 45 prepared answers, and the voice starts after 0.2-0.9 s, measured on a 2-core machine. For other questions, Qwen3.5 answers from the school\'s documents. Piper makes the voice and LivePortrait the face, at 25 frames a second.',
+        'Pytasz głosem albo pisząc. Parakeet zamienia mowę na tekst. Na częste pytania jest 45 gotowych odpowiedzi, a głos słychać po 0,2-0,9 s (pomiar na komputerze z 2 rdzeniami). W pozostałych sprawach Qwen3.5 odpowiada na podstawie dokumentów szkoły. Piper tworzy głos, a LivePortrait twarz, 25 klatek na sekundę.') },
       { heading: h('Key decisions', 'Kluczowe decyzje'), body: h(
-        'Everything local: a school stand has unreliable Wi-Fi and no budget for API calls. The whole pipeline had to fit in 8 GB of VRAM, tested on an RTX 5060.',
-        'Wszystko lokalnie: na szkolnym stoisku Wi-Fi bywa zawodne, a na płatne API nie ma budżetu. Cały tor musiał zmieścić się w 8 GB VRAM, testowane na RTX 5060.') },
+        'Everything local: a school stand has unreliable Wi-Fi and no budget for API calls. Once the models are downloaded, it works offline. The app checks each sentence before it is spoken, so a number that is not in the sources is blocked. Speech, voice and face run as separate processes, and a crashed one is restarted without closing the window.',
+        'Wszystko lokalnie: na szkolnym stoisku Wi-Fi bywa zawodne, a na płatne API nie ma budżetu. Po pobraniu modeli program działa bez internetu. Każde zdanie jest sprawdzane przed wypowiedzeniem, więc liczba, której nie ma w źródłach, nie przejdzie. Rozpoznawanie mowy, głos i twarz to osobne procesy, a po awarii program uruchamia je ponownie bez zamykania okna.') },
+      { heading: h('What changed', 'Co się zmieniło'), body: h(
+        'The first version was written in Python and needed WSL and an 8 GB graphics card. Version 2.0 is a desktop app in Rust that also works without a graphics card: the frames of the face are computed in advance and the processor only puts them together.',
+        'Pierwsza wersja była w Pythonie i wymagała WSL oraz karty graficznej 8 GB. Wersja 2.0 to program okienkowy w Rust, który działa też bez karty: klatki twarzy są policzone wcześniej, a procesor tylko je składa.') },
       { heading: h('What broke', 'Co się zepsuło'), body: h(
-        'The model and avatar files are tens of gigabytes. An interrupted download meant starting over, so the installer now resumes downloads where they stopped.',
-        'Pliki modeli i awatara to dziesiątki gigabajtów. Przerwane pobieranie oznaczało start od zera, więc instalator wznawia teraz pobieranie od miejsca przerwania.') },
+        'The app used to push every picture of the face to the window. On a stand that runs all day, a slow window could fall behind and pictures could pile up. Now the window asks for the next picture when it is ready and skips the ones it missed.',
+        'Program wysyłał do okna każdą klatkę twarzy. Na stoisku działającym cały dzień wolne okno mogło zostać w tyle, a klatki mogły się gromadzić. Teraz okno samo prosi o następną klatkę, gdy jest gotowe, i pomija te, których nie zdążyło pokazać.') },
     ],
   },
   {
