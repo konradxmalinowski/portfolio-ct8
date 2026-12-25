@@ -8,7 +8,7 @@ const { lang } = Astro.props;
 const t = ui[lang]; const p = prefix(lang);
 const featured = projects.filter((x) => x.featured);
 const rest = projects.filter((x) => !x.featured);
-const tpl = lang === 'pl' ? '# projekt|# projekty' : '# project|# projects';
+const tpl = lang === 'pl' ? '# projekt|# projekty|# projektów' : '# project|# projects';
 const skills: [string, string][] = [
   ['Backend', 'Java, Spring Boot, Spring AI, microservices, REST, RabbitMQ, PostgreSQL, MySQL'],
   ['Frontend', 'Angular, React, Next.js, TypeScript, Tailwind CSS'],

@@ -8,6 +8,7 @@
 body[data-platform="web"] { --accent: #1f4fd1; }
 body[data-platform="desktop"] { --accent: #3b3f46; --r: 2px; }
 body[data-platform="mobile"] { --accent: #12795a; --r: 14px; }
+body[data-platform="cad"] { --accent: #0b1f3a; }
 body[data-platform="roblox"] { --bg: #16171b; --surface: #202227; --ink: #f1f1ee; --muted: #a9abb0; --line: #34363d; --accent: #e2483d; --r: 4px; }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }

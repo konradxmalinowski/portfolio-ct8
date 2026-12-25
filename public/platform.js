@@ -1,5 +1,5 @@
 (function () {
-  var ids = ['web', 'desktop', 'mobile', 'roblox'];
+  var ids = ['web', 'desktop', 'mobile', 'roblox', 'cad'];
   function apply(id) {
     var valid = ids.indexOf(id) >= 0 || id === 'ai' ? id : 'all';
     document.body.dataset.platform = valid;
@@ -13,7 +13,11 @@
       b.setAttribute('aria-pressed', String(b.dataset.platform === valid));
     });
     var c = document.getElementById('count');
-    if (c && c.dataset.tpl) c.textContent = c.dataset.tpl.split('|')[n === 1 ? 0 : 1].replace('#', n);
+    if (c && c.dataset.tpl) {
+      var forms = c.dataset.tpl.split('|');
+      var few = n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20);
+      c.textContent = forms[n === 1 ? 0 : few || !forms[2] ? 1 : 2].replace('#', n);
+    }
     try { localStorage.setItem('platform', valid); } catch (e) {}
   }
   function fromHash() { return location.hash.slice(1); }

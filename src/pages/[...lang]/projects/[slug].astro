@@ -22,7 +22,7 @@ const t = ui[lang]; const p = prefix(lang);
     {x.screens
       ? <ul class="screens">{x.screens.map((s) => <li><img src={s.src} alt={s.alt[lang]} width="540" height="1180" decoding="async" /></li>)}</ul>
       : <div style="margin:2rem 0"><Frame project={x} lang={lang} /></div>}
-    {x.shots && <ul class="shots">{x.shots.map((s) => <li><img src={s.src} alt={s.alt[lang]} width="1280" height="800" loading="lazy" decoding="async" /><span class="mono muted">{s.alt[lang]}</span></li>)}</ul>}
+    {x.shots && <ul class="shots">{x.shots.map((s) => <li><img src={s.src} alt={s.alt[lang]} width="1280" height={s.height ?? 800} loading="lazy" decoding="async" /><span class="mono muted">{s.alt[lang]}</span></li>)}</ul>}
     <ul class="tags" aria-label={t.stack}>{x.stack.map((s) => <li>{s}</li>)}</ul>
     {x.links.length > 0 && <p>{x.links.map((l) => <a href={inLang(l.href, lang)} style="margin-right:1rem">{inLang(l.label, lang)}</a>)}</p>}
     {x.sections.map((s) => (<section><h2>{s.heading[lang]}</h2><p>{s.body[lang]}</p></section>))}

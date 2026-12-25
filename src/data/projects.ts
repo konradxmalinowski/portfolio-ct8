@@ -1,4 +1,4 @@
-export type Platform = 'web' | 'desktop' | 'mobile' | 'roblox';
+export type Platform = 'web' | 'desktop' | 'mobile' | 'roblox' | 'cad';
 export type Lang = 'en' | 'pl';
 type T = Record<Lang, string>;
 
@@ -15,7 +15,7 @@ export interface Project {
   frameUrl?: string;
   image?: string;
   imageHeight?: number;
-  shots?: { src: string; alt: T }[];
+  shots?: { src: string; alt: T; height?: number }[];
   screens?: { src: string; alt: T }[];
   hud?: string;
   featured: boolean;
@@ -176,6 +176,35 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'kompakt-7',
+    title: 'KOMPAKT-7',
+    platform: 'cad',
+    year: '2026',
+    tagline: h('A tracked robot that presses rubbish into blocks, modelled in Python down to the bolts.', 'Robot na gąsienicach, który prasuje śmieci w kostki, zamodelowany w Pythonie co do śruby.'),
+    context: h('Personal project, open source. A CAD model with drawings, not a built robot. The silhouette refers to WALL-E; unofficial, no link to Disney or Pixar.', 'Projekt własny, open source. Model CAD z rysunkami, a nie zbudowany robot. Sylwetka nawiązuje do WALL-E; nieoficjalny, bez związku z Disneyem i Pixarem.'),
+    stack: ['Python', 'FreeCAD', 'STEP', 'SVG', 'GitHub Actions'],
+    links: [projectPage('https://konradxmalinowski.github.io/wall-e-design-project/', 'https://konradxmalinowski.github.io/wall-e-design-project/pl/'), { label: 'GitHub', href: 'https://github.com/konradxmalinowski/wall-e-design-project' }],
+    image: '/media/kompakt-7.jpg',
+    shots: [
+      { src: '/media/kompakt-7-sheet.jpg', height: 904, alt: h('The A1 sheet: five views, an isometric view and the parts table', 'Arkusz A1: pięć rzutów, izometria i tabela części') },
+    ],
+    featured: true,
+    sections: [
+      { heading: h('Why a robot', 'Skąd robot'), body: h(
+        'My other projects are apps, sites and a game. This one is mechanical design, with sections, hinges and a parts table. I am not afraid of new challenges: when something needs doing, I learn it and do it.',
+        'Moje pozostałe projekty to aplikacje, strony i gra. Ten to konstrukcja mechaniczna: przekroje, zawiasy i tabela części. Nie boję się nowych wyzwań: jak coś trzeba zrobić, uczę się tego i robię.') },
+      { heading: h('How it works', 'Jak działa'), body: h(
+        'The design dimensions sit in one Python file. Scripts build 324 parts from it in FreeCAD and project six drawing sheets, from A3 to A1, from the same geometry. Change a number, run the scripts again, and the model, the STEP file and the drawings follow.',
+        'Wymiary projektowe są w jednym pliku w Pythonie. Skrypty budują z niego 324 części we FreeCAD i z tej samej geometrii robią sześć arkuszy, od A3 do A1. Po zmianie liczby i ponownym uruchomieniu skryptów zmienia się model, plik STEP i rysunki.') },
+      { heading: h('How it is checked', 'Jak jest sprawdzany'), body: h(
+        'A script looks for parts that run into each other, reads the STEP file back and measures 45 dimensions from the sheets again on the model. GitHub Actions runs it on every push, also on a model rebuilt from zero.',
+        'Skrypt szuka części, które na siebie nachodzą, wczytuje z powrotem plik STEP i mierzy na modelu jeszcze raz 45 wymiarów z arkuszy. GitHub Actions uruchamia go po każdym pushu, także na modelu zbudowanym od zera.') },
+      { heading: h('What it is not', 'Czego nie ma'), body: h(
+        'There are no electronics, control software or strength calculations.',
+        'Nie ma elektroniki, oprogramowania sterującego ani obliczeń wytrzymałości.') },
+    ],
+  },
+  {
     slug: 'educomfee',
     title: 'Educomfee',
     platform: 'web',
@@ -242,4 +271,5 @@ export const platforms: { id: Platform; label: string }[] = [
   { id: 'desktop', label: 'Desktop' },
   { id: 'mobile', label: 'Mobile' },
   { id: 'roblox', label: 'Roblox' },
+  { id: 'cad', label: 'CAD' },
 ];
