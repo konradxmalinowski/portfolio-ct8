@@ -84,8 +84,8 @@ export const projects: Project[] = [
         'Kandydaci porównują miasta, nie tylko uczelnie. Zadanie: aplikacja, która pokazuje przyszłemu studentowi, jak naprawdę wygląda nauka i życie w Łodzi.') },
       { heading: h('Result', 'Wynik'), body: h('One of three finalists out of thirteen teams.', 'Jeden z trzech finalistów na trzynaście zespołów.') },
       { heading: h('What broke', 'Co się zepsuło'), body: h(
-        'The map went through three versions. Google Maps came out for OpenStreetMap, then the OSM tiles had to go too, because their usage policy does not allow an app like this to load them, so the app now uses CARTO tiles. The App Store submission was rejected until the build declared its use of encryption.',
-        'Mapa miała trzy wersje. Google Maps zastąpiłem OpenStreetMap, potem trzeba było zrezygnować także z kafelków OSM, bo ich zasady nie pozwalają na takie użycie w aplikacji, więc teraz są kafelki CARTO. Zgłoszenie do App Store nie przechodziło, dopóki build nie deklarował użycia szyfrowania.') },
+        'The map went through three versions. Google Maps came out for OpenStreetMap, then the OSM tiles had to go too, because their usage policy does not allow an app like this to load them, so the app now uses CARTO tiles. The campus pins were up to 2 km off until 1.1.0, when they were checked against OpenStreetMap.',
+        'Mapa miała trzy wersje. Google Maps zastąpiłem OpenStreetMap, potem trzeba było zrezygnować także z kafelków OSM, bo ich zasady nie pozwalają na takie użycie w aplikacji, więc teraz są kafelki CARTO. Pinezki uczelni stały nawet 2 km obok, poprawiłem je w wersji 1.1.0 według OpenStreetMap.') },
     ],
   },
   {
@@ -191,7 +191,7 @@ export const projects: Project[] = [
     image: '/media/llm-security-scanner.jpg',
     platform: 'desktop',
     year: '2026',
-    tagline: h('A CLI that fires 46+ attacks from the OWASP Top 10 for LLMs at your app and judges the answers with a local model.', 'CLI, które wysyła 46+ ataków z OWASP Top 10 for LLMs na Twoją aplikację i ocenia odpowiedzi lokalnym modelem.'),
+    tagline: h('A CLI that fires 67 attacks from the OWASP Top 10 for LLMs at your app and judges the answers with a local model.', 'CLI, które wysyła 67 ataków z OWASP Top 10 for LLMs na Twoją aplikację i ocenia odpowiedzi lokalnym modelem.'),
     context: h('Open source engine, Docker image for amd64 and arm64, CI examples for GitHub and GitLab.', 'Silnik open source, obraz Dockera dla amd64 i arm64, przykłady CI dla GitHuba i GitLaba.'),
     stack: ['Python', 'asyncio', 'httpx', 'Ollama', 'Docker', 'GitHub Actions', 'SARIF'],
     links: [{ label: 'GitHub', href: 'https://github.com/konradxmalinowski/llm-security-scanner' }, { label: 'Docs', href: 'https://konradxmalinowski.github.io/llm-security-scanner/' }],
