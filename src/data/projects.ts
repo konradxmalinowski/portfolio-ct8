@@ -66,7 +66,7 @@ export const projects: Project[] = [
     title: 'StudyLodz',
     platform: 'mobile',
     year: '2025',
-    tagline: h('Universities, a city guide, scholarships, student discounts and a cost-of-living calculator for Łódź in one offline-friendly app.', 'Uczelnie, przewodnik po mieście, stypendia, zniżki i kalkulator kosztów życia w Łodzi w jednej aplikacji działającej offline.'),
+    tagline: h('Universities, a city guide, scholarships, student discounts and a cost-of-living calculator for Łódź in one offline-friendly app for Android and iOS.', 'Uczelnie, przewodnik po mieście, stypendia, zniżki i kalkulator kosztów życia w Łodzi w jednej aplikacji na Androida i iOS, działającej offline.'),
     context: h('APPetyt na studiowanie w Łodzi, University of Łódź, Łódź IT Days, November 2025. Top 3 of 13 teams.', 'APPetyt na studiowanie w Łodzi, Uniwersytet Łódzki, Łódź IT Days, listopad 2025. TOP 3 z 13 zespołów.'),
     stack: ['React Native', 'Expo SDK 54', 'TypeScript', 'MapLibre'],
     links: [{ label: 'GitHub', href: 'https://github.com/konradxmalinowski/StudyLodz' }, projectPage('https://konradxmalinowski.github.io/StudyLodz/en/', 'https://konradxmalinowski.github.io/StudyLodz/')],
