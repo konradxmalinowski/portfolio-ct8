@@ -40,11 +40,9 @@ export const projects: Project[] = [
     tagline: h('Borrow things from your neighbours instead of buying them.', 'Pożyczasz rzeczy od sąsiadów zamiast je kupować.'),
     context: h('Future Smart City 2026 hackathon in Łódź, finalist, Circular Shift category. Team ModernDevs, 3 people.', 'Hackathon Future Smart City 2026 w Łodzi, finał, kategoria Circular Shift. Zespół ModernDevs, 3 osoby.'),
     stack: ['Angular', 'Spring Boot', 'PostgreSQL', 'Google OAuth', 'Gemini Vision', 'OpenStreetMap'],
-    links: [{ label: 'lendly.com.pl', href: 'https://lendly.com.pl' }, { label: 'GitHub', href: 'https://github.com/konradxmalinowski/lendly' }],
-    frameUrl: 'lendly.com.pl',
+    links: [{ label: 'GitHub', href: 'https://github.com/konradxmalinowski/lendly' }],
     image: '/media/lendly.jpg',
     featured: true,
-    statusUrl: 'https://lendly.com.pl',
     sections: [
       { heading: h('Problem', 'Problem'), body: h(
         'Most people own a drill they use twice a year. Lendly lets residents list items they rarely need and lend them to neighbours, for free or for a fee.',
@@ -55,7 +53,7 @@ export const projects: Project[] = [
       { heading: h('Key decisions', 'Kluczowe decyzje'), body: h(
         'A working MVP over a broad prototype: no online payments and no live chat in the first version. AI only where it saves the user typing. Frontend, backend and database run on three separate virtual machines.',
         'Działające MVP zamiast szerokiego prototypu: w pierwszej wersji bez płatności online i bez czatu na żywo. AI tylko tam, gdzie oszczędza użytkownikowi pisania. Frontend, backend i baza działają na trzech osobnych maszynach wirtualnych.') },
-      { heading: h('Result', 'Wynik'), body: h('Finalist of the hackathon. The app is live at lendly.com.pl.', 'Finał hackathonu. Aplikacja działa na lendly.com.pl.') },
+      { heading: h('Result', 'Wynik'), body: h('Finalist of the hackathon.', 'Finał hackathonu.') },
       { heading: h('What broke', 'Co się zepsuło'), body: h(
         'A review of the sign-in flow found weak spots after launch: recovery codes, MFA key rotation and the limits on e-mail verification codes. All three were tightened in one fix, and moderators and admins now have to turn MFA on.',
         'Przegląd logowania już po starcie wykazał słabe miejsca: kody odzyskiwania, rotację klucza MFA i limity kodów weryfikacyjnych z e-maila. Wszystkie trzy poprawiłem w jednym fixie, a moderatorzy i administratorzy muszą teraz mieć włączone MFA.') },
